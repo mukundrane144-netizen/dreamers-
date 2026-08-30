@@ -108,7 +108,7 @@ export default async function WorkPage({
                     src={src}
                     alt={`Slide ${i + 1}`}
                     className="w-full h-auto object-cover"
-                    loading="lazy"
+                    fetchPriority={i < 3 ? 'high' : 'auto'}
                   />
                 </div>
               ))}

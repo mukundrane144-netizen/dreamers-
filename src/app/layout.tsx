@@ -4,6 +4,7 @@ import "@fontsource/open-sauce-one/500.css";
 import "@fontsource/open-sauce-one/600.css";
 import "@fontsource/open-sauce-one/700.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { GlobalPreloader } from "@/components/GlobalPreloader";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -52,7 +53,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     <html lang="en" className="h-full bg-void antialiased">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://www.youtube.com" />
+        <link rel="dns-prefetch" href="https://www.instagram.com" />
+      </head>
       <body className="min-h-full bg-void font-sans text-paper">
+        <GlobalPreloader />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

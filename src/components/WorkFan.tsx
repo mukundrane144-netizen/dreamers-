@@ -6,12 +6,32 @@ import { CaseFrame } from "@/components/CaseFrame";
 import { RailPanel, SideRail } from "@/components/SideRail";
 import { work } from "@/content/work";
 
+function preloadWorkImages(item: typeof work[0]) {
+  const images = [
+    item.posterSrc,
+    item.clientLogo,
+    ...item.visuals.slice(0, 3),
+  ].filter((img): img is string => img !== undefined && typeof img === 'string');
+
+  images.forEach((src) => {
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'image';
+    link.href = src;
+    document.head.appendChild(link);
+  });
+}
+
 export function WorkFan() {
   return (
     <SideRail id="work" cue="Scroll ←" invert>
       {work.map((item) => (
         <RailPanel key={item.slug}>
-          <div className="grid h-full items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
+          <div 
+            className="grid h-full items-center gap-10 md:grid-cols-[1.1fr_0.9fr]"
+            onMouseEnter={() => preloadWorkImages(item)}
+            onTouchStart={() => preloadWorkImages(item)}
+          >
             <div>
               <p className="font-mono text-[11px] tracking-[0.18em] uppercase" style={{ color: '#0D0D11' }}>
                 {item.year} · {item.tags[0]}
