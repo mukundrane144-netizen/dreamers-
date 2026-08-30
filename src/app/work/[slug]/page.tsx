@@ -5,6 +5,7 @@ import { WorkPagePreloader } from "@/components/WorkPagePreloader";
 import { work } from "@/content/work";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 
 export function generateStaticParams() {
   return work.map((item) => ({ slug: item.slug }));
@@ -45,11 +46,14 @@ export default async function WorkPage({
           Case study · {item.client} · {item.year}
         </p>
         {item.clientLogo && (
-          <div className="mt-8 mb-4 h-16 max-w-xs">
-            <img 
+          <div className="mt-8 mb-4 h-16 max-w-xs relative">
+            <Image 
               src={item.clientLogo} 
               alt={`${item.client} Logo`} 
+              width={200}
+              height={64}
               className="h-full w-auto object-contain brightness-0 invert opacity-90"
+              priority
             />
           </div>
         )}
@@ -104,11 +108,15 @@ export default async function WorkPage({
             <div className="grid gap-8">
               {item.visuals.map((src, i) => (
                 <div key={src} className="overflow-hidden rounded-xl bg-ink/50 border border-white/5">
-                  <img
+                  <Image
                     src={src}
                     alt={`Slide ${i + 1}`}
+                    width={1200}
+                    height={800}
                     className="w-full h-auto object-cover"
-                    fetchPriority={i < 3 ? 'high' : 'auto'}
+                    priority={i < 2}
+                    loading={i < 2 ? undefined : 'lazy'}
+                    quality={85}
                   />
                 </div>
               ))}

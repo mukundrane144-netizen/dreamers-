@@ -67,7 +67,7 @@ function VideoSlide({ src, isActive }: { src: string; isActive: boolean }) {
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="none"
       />
   );
 }
@@ -127,8 +127,6 @@ export function CoverflowCarousel({
     cardRefs.current.forEach((card, index) => {
       if (!card) return;
 
-      // Fold the distance into the shorter way round the ring. This is the
-      // whole looping mechanism — no cloned nodes, no shuffling the DOM.
       let offset = index - pos;
       if (loop) {
         offset = ((offset % count) + count) % count;
@@ -136,22 +134,27 @@ export function CoverflowCarousel({
       }
 
       const distance = Math.abs(offset);
-      // Both the tilt and the recession ease off as cards travel out —
-      // doubling the distance adds only about half again as much of each.
-      // A linear ramp folds the second card shut; this keeps it readable.
       const ramp = Math.pow(distance, falloff);
-      // Capped short of edge-on so a far card never turns its back.
       const tilt = Math.min(rotate * ramp, 82) * Math.sign(offset);
 
-      card.style.transform =
+      const transformValue =
         `translateX(calc(-50% + ${offset * pitch}px)) ` +
         `translateZ(${-depth * width * ramp}px) rotateY(${-tilt}deg)`;
+      
+      if (card.style.transform !== transformValue) {
+        card.style.transform = transformValue;
+      }
 
-      // A card is teleported across the ring at exactly half a turn out, so it
-      // has to be gone by then or the jump is visible.
       const edge = loop ? Math.min(1, Math.max(0, count / 2 - distance)) : 1;
-      card.style.opacity = String(Math.max(0, 1 - fade * distance) * edge);
-      card.style.zIndex = String(100 - Math.round(distance));
+      const opacityValue = String(Math.max(0, 1 - fade * distance) * edge);
+      if (card.style.opacity !== opacityValue) {
+        card.style.opacity = opacityValue;
+      }
+
+      const zIndexValue = String(100 - Math.round(distance));
+      if (card.style.zIndex !== zIndexValue) {
+        card.style.zIndex = zIndexValue;
+      }
     });
   }, [count, depth, fade, falloff, gap, loop, rotate]);
 
@@ -323,18 +326,30 @@ export function CoverflowCarousel({
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${count}`}
                 className={cn(
-                  "absolute left-1/2 top-0 aspect-square overflow-hidden rounded-2xl bg-muted shadow-xl will-change-transform",
+                  "absolute left-1/2 top-0 aspect-square overflow-hidden rounded-2xl bg-muted",
                   cardClassName,
                 )}
-                style={{ width: "var(--cf-card)" }}
+                style={{ 
+                  width: "var(--cf-card)",
+                  willChange: 'transform, opacity',
+                  contain: 'layout style paint',
+                  boxShadow: '0 10px 40px rgba(0,0,0,0.3)'
+                }}
               >
                 {slide.src.includes("youtube.com") || slide.src.includes("instagram.com") ? (
-                  <iframe
-                    src={slide.src}
-                    className="h-full w-full select-none object-cover pointer-events-none border-0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  ></iframe>
+                  Math.abs(index - selected) <= 1 ? (
+                    <iframe
+                      src={slide.src}
+                      className="h-full w-full select-none object-cover pointer-events-none border-0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      loading="lazy"
+                    ></iframe>
+                  ) : (
+                    <div className="h-full w-full bg-muted flex items-center justify-center text-muted-foreground">
+                      {slide.title || 'Loading...'}
+                    </div>
+                  )
                 ) : slide.src.match(/\.(mp4|mov|webm)$/i) ? (
                   <VideoSlide src={slide.src} isActive={index === selected} />
                 ) : (
@@ -345,6 +360,8 @@ export function CoverflowCarousel({
                     sizes="(max-width: 768px) 80vw, 30vw"
                     draggable={false}
                     className="object-cover select-none pointer-events-none"
+                    priority={index === 0}
+                    loading={index === 0 ? undefined : (Math.abs(index - selected) <= 2 ? 'eager' : 'lazy')}
                   />
                 )}
               </div>

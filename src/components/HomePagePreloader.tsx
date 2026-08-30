@@ -1,7 +1,7 @@
 'use client';
 
 import { ImagePreloader } from './ImagePreloader';
-import { setHomePageImages, registerPageImages } from '@/hooks/usePageImagePreloader';
+import { setHomePageImages, registerPageImages, useHomePageImagePreloader as usePageImagePreloader } from '@/hooks/usePageImagePreloader';
 import { work } from '@/content/work';
 import { ReactNode, useEffect } from 'react';
 
@@ -27,10 +27,11 @@ export function HomePagePreloader({ images, children }: HomePagePreloaderProps) 
     });
   }, [images]);
 
-  return (
-    <>
-      <ImagePreloader />
-      {children}
-    </>
-  );
+  const { loading } = usePageImagePreloader();
+
+  if (loading) {
+    return <ImagePreloader />;
+  }
+
+  return <>{children}</>;
 }

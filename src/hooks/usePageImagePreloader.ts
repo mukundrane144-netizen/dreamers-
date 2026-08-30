@@ -118,30 +118,43 @@ export function useHomePageImagePreloader() {
 
     const preloadImages = async () => {
       if (homePageImages.length === 0) {
+        console.log('[Preloader] No images to preload');
+        await new Promise(resolve => setTimeout(resolve, 500));
         setState({ loading: false });
         preloadOtherPagesPassively();
         return;
       }
 
-      try {
-        for (const src of homePageImages) {
-          if (!src || typeof src !== 'string') continue;
+      console.log(`[Preloader] Starting to preload ${homePageImages.length} images`);
+      const startTime = Date.now();
 
-          await new Promise<void>((resolve) => {
-            const img = new Image();
-            img.onload = () => resolve();
-            img.onerror = () => {
-              console.warn(`Failed to preload image: ${src}`);
-              resolve();
-            };
-            img.src = src;
-          });
-        }
+      try {
+        const results = await Promise.all(
+          homePageImages.map((src, index) => {
+            if (!src || typeof src !== 'string') return Promise.resolve();
+
+            return new Promise<void>((resolve) => {
+              const img = new Image();
+              img.onload = () => {
+                console.log(`[Preloader] Loaded ${index + 1}/${homePageImages.length}: ${src}`);
+                resolve();
+              };
+              img.onerror = () => {
+                console.warn(`[Preloader] Failed to load: ${src}`);
+                resolve();
+              };
+              img.src = src;
+            });
+          })
+        );
+
+        const duration = Date.now() - startTime;
+        console.log(`[Preloader] All images loaded in ${duration}ms`);
+
+        await new Promise(resolve => setTimeout(resolve, 300));
       } catch (error) {
         console.warn('Image preload error:', error);
       }
-
-      await waitForDOMImages();
 
       setState({ loading: false });
       preloadOtherPagesPassively();

@@ -6,18 +6,18 @@ import { usePathname } from 'next/navigation';
 const preloadedPages = new Set<string>();
 
 function preloadImages(images: string[]) {
-  images.forEach((src) => {
-    if (!src || typeof src !== 'string') return;
-    
-    const link = document.createElement('link');
-    link.rel = 'preload';
-    link.as = 'image';
-    link.href = src;
-    document.head.appendChild(link);
-
-    const img = new Image();
-    img.src = src;
-  });
+  Promise.all(
+    images.map((src) => {
+      if (!src || typeof src !== 'string') return Promise.resolve();
+      
+      return new Promise<void>((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve();
+        img.onerror = () => resolve();
+        img.src = src;
+      });
+    })
+  );
 }
 
 export function GlobalPreloader() {
@@ -35,12 +35,7 @@ export function GlobalPreloader() {
 
     preloadImages(commonImages);
 
-    const link3d = document.createElement('link');
-    link3d.rel = 'preload';
-    link3d.as = 'fetch';
-    link3d.href = '/assets/3d/lens.glb';
-    link3d.crossOrigin = 'anonymous';
-    document.head.appendChild(link3d);
+    fetch('/assets/3d/lens.glb').catch(() => {});
 
     const routes = [
       '/about',

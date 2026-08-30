@@ -12,18 +12,22 @@ export function ContentLibraryPreloader({ images }: ContentLibraryPreloaderProps
       .filter((src) => !src.includes('youtube.com') && !src.includes('instagram.com'))
       .slice(0, 12);
 
-    imageFiles.forEach((src) => {
-      const link = document.createElement('link');
-      link.rel = 'preload';
-      link.as = src.includes('.mp4') || src.includes('.mov') || src.includes('.webm') ? 'video' : 'image';
-      link.href = src;
-      document.head.appendChild(link);
+    Promise.all(
+      imageFiles.map((src) => {
+        const isVideo = src.includes('.mp4') || src.includes('.mov') || src.includes('.webm');
+        
+        if (isVideo) {
+          return Promise.resolve();
+        }
 
-      if (!src.includes('.mp4') && !src.includes('.mov') && !src.includes('.webm')) {
-        const img = new Image();
-        img.src = src;
-      }
-    });
+        return new Promise<void>((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve();
+          img.onerror = () => resolve();
+          img.src = src;
+        });
+      })
+    );
   }, [images]);
 
   return null;

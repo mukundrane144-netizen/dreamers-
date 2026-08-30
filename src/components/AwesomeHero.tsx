@@ -163,7 +163,7 @@ export function AwesomeHero() {
               className="text-[24vw] md:text-[24vw] lg:text-[19.5vw] leading-[0.95] tracking-tighter drop-shadow-2xl whitespace-nowrap"
               style={{ color: '#F7F2E6' }}
             >
-              Dreamers creative <span ref={studiosRef} className="inline-block">studios</span>
+              <span ref={studiosRef} className="inline-block">Dreamers</span>
             </h1>
           </motion.div>
         </div>

@@ -66,11 +66,14 @@ export function HomeExperience({ brandShots = [] }: { brandShots?: string[] }) {
             autoAlpha: 0,
             duration: 0.95,
             ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 86%" },
+            scrollTrigger: { 
+              trigger: el, 
+              start: "top 86%",
+              toggleActions: "play none none none"
+            },
           });
         });
 
-        // Curve Animation
         gsap.utils.toArray<HTMLElement>(".curved-section").forEach((el) => {
           gsap.to(el, {
             borderBottomLeftRadius: "25%",
@@ -80,7 +83,7 @@ export function HomeExperience({ brandShots = [] }: { brandShots?: string[] }) {
               trigger: el, 
               start: "bottom bottom", 
               end: "bottom top", 
-              scrub: true 
+              scrub: 1
             },
           });
         });

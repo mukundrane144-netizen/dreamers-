@@ -9,16 +9,16 @@ export function CaseStudiesPreloader() {
       .map((item) => item.visuals[0])
       .filter((img): img is string => img !== undefined && typeof img === 'string');
 
-    imagesToPreload.forEach((src) => {
-      const link = document.createElement('link');
-      link.rel = 'preload';
-      link.as = 'image';
-      link.href = src;
-      document.head.appendChild(link);
-
-      const img = new Image();
-      img.src = src;
-    });
+    Promise.all(
+      imagesToPreload.map((src) => {
+        return new Promise<void>((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve();
+          img.onerror = () => resolve();
+          img.src = src;
+        });
+      })
+    );
   }, []);
 
   return null;
