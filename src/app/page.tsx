@@ -1,6 +1,5 @@
 import { HomeExperience } from "@/components/HomeExperience";
-import fs from "fs";
-import path from "path";
+import { HomePagePreloader } from "@/components/HomePagePreloader";
 
 export default function Home() {
   const brandShots: string[] = [
@@ -27,5 +26,24 @@ export default function Home() {
     "https://www.instagram.com/reel/DBtgcEXs_xI/embed"
   ];
 
-  return <HomeExperience brandShots={brandShots} />;
+  const heroImages = [
+    "/landing/DSC07028 2.jpg.jpeg",
+    "/landing/IMG_9389.jpg.jpeg",
+    "/landing/bouche 2 .jpg.jpeg",
+    "/landing/meir living 2 .jpg.jpeg",
+    "/landing/Colorful and Animated Good Morning Motivational Quote Your Story - 2.jpg (1).jpeg",
+    "/landing/shvetah 1 .jpg.jpeg",
+    "/landing/1111.PNG",
+    "/landing/222.PNG",
+  ];
+
+  const allImages = [...new Set([...brandShots, ...heroImages])].filter(
+    (img) => img.endsWith('.jpeg') || img.endsWith('.jpg') || img.endsWith('.png') || img.endsWith('.PNG')
+  );
+
+  return (
+    <HomePagePreloader images={allImages}>
+      <HomeExperience brandShots={brandShots} />
+    </HomePagePreloader>
+  );
 }

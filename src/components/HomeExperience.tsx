@@ -136,7 +136,7 @@ export function HomeExperience({ brandShots = [] }: { brandShots?: string[] }) {
         </h2>
         <p className="reveal mt-4 max-w-lg text-muted mx-auto">A coffee chat is enough to start.</p>
         <div className="reveal mt-8 mb-16 flex justify-center w-full">
-          <Button href="/contact/">Book a call</Button>
+          <Button href="/contact/" tone="light">Book a call</Button>
         </div>
         
         <div className="reveal flex flex-wrap justify-center items-center gap-8">

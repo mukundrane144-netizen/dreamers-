@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 
 export default function ServicesPage() {
   return (
-    <main className="bg-void text-paper min-h-screen pt-24">
+    <main className="bg-void text-paper min-h-screen">
       <Header />
       <div className="py-20">
         <ServiceDeck />

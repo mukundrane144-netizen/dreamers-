@@ -9,11 +9,11 @@ export default function AboutPage() {
       <main className="flex-1 flex flex-col items-center justify-center px-5 py-32 md:px-10 lg:px-20 mt-20">
         <div className="max-w-4xl w-full mx-auto space-y-12">
           
-          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl mb-16" style={{ color: '#0D0D11' }}>
+          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl mb-16" style={{ color: '#F7F2E6' }}>
             Dreamers is a creative experiment house.
           </h1>
 
-          <div className="space-y-8 text-xl md:text-2xl font-sans leading-relaxed" style={{ color: 'rgba(13, 13, 17, 0.8)' }}>
+          <div className="space-y-8 text-xl md:text-2xl font-sans leading-relaxed" style={{ color: 'rgba(247, 242, 230, 0.8)' }}>
             <p>
               built for brands that want to do more than simply exist in their category. We work with ambitious businesses to find what makes them interesting, what makes them different, and where there is an opportunity to take them further.
             </p>
@@ -34,7 +34,7 @@ export default function AboutPage() {
               Dreamers is for brands that are willing to question what already exists and curious enough to see what could exist instead. We bring the thinking, the making and the willingness to experiment.
             </p>
 
-            <p className="font-bold mt-12 text-3xl md:text-4xl font-display" style={{ color: '#0D0D11' }}>
+            <p className="font-bold mt-12 text-3xl md:text-4xl font-display" style={{ color: '#F7F2E6' }}>
               You bring the ambition.
             </p>
           </div>

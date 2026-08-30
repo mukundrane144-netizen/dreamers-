@@ -8,10 +8,10 @@ export function ServiceDeck() {
   return (
     <section id="services" className="relative isolate bg-void px-5 py-28 md:px-10">
       <FieldGrain kind="dots" />
-      <h2 className="max-w-3xl font-display text-4xl md:text-6xl text-white">
+      <h2 className="max-w-3xl font-display text-4xl md:text-6xl" style={{ color: '#F7F2E6' }}>
         Big ideas need good company.
       </h2>
-      <p className="mt-4 max-w-lg text-sm leading-7 text-white/55">
+      <p className="mt-4 max-w-lg text-sm leading-7" style={{ color: 'rgba(247, 242, 230, 0.55)' }}>
         Each one is a lane we own end to end.
       </p>
       
@@ -30,10 +30,10 @@ export function ServiceDeck() {
             colors={['#FFF8F2', '#0D0D11', '#FFF8F2']}
             className="w-full h-full"
           >
-            <div className="p-8 md:p-10 h-full flex flex-col items-start bg-transparent text-void">
-              <p className="font-mono text-[10px] text-void/70">({service.id})</p>
-              <h3 className="mt-4 font-display text-2xl md:text-3xl text-void">{service.title}</h3>
-              <p className="mt-4 text-sm leading-7 text-void/90">{service.body}</p>
+            <div className="p-8 md:p-10 h-full flex flex-col items-start bg-transparent" style={{ color: '#F7F2E6' }}>
+              <p className="font-mono text-[10px]" style={{ color: 'rgba(247, 242, 230, 0.7)' }}>({service.id})</p>
+              <h3 className="mt-4 font-display text-2xl md:text-3xl" style={{ color: '#F7F2E6' }}>{service.title}</h3>
+              <p className="mt-4 text-sm leading-7" style={{ color: 'rgba(247, 242, 230, 0.9)' }}>{service.body}</p>
             </div>
           </BorderGlow>
         ))}

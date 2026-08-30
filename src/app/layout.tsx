@@ -5,7 +5,6 @@ import "@fontsource/open-sauce-one/600.css";
 import "@fontsource/open-sauce-one/700.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/content/site";
-import { CustomCursor } from "@/components/ui/CustomCursor";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -63,7 +62,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: `console.log("%cMade with love by Parth 💖", "color: #ff3366; font-size: 24px; font-weight: bold; font-family: sans-serif;");`
           }}
         />
-        <CustomCursor />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

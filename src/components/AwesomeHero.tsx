@@ -53,9 +53,9 @@ export function AwesomeHero() {
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 45,
-    damping: 20,
-    mass: 0.6,
+    stiffness: 25,
+    damping: 30,
+    mass: 1.2,
   });
 
   const textX = useTransform(smoothProgress, (v) => {

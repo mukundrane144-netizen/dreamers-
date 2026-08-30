@@ -24,7 +24,7 @@ export function Header() {
           </nav>
 
           <div className="hidden md:block">
-            <Button href="/contact/">Book a call</Button>
+            <Button href="/contact/" tone="light">Book a call</Button>
           </div>
           <button
             type="button"
@@ -42,7 +42,7 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            <Button href="/contact/" className="w-full">
+            <Button href="/contact/" tone="light" className="w-full">
               Book a call
             </Button>
           </nav>

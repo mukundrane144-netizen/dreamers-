@@ -1,6 +1,7 @@
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { CaseFrame } from "@/components/CaseFrame";
+import { WorkPagePreloader } from "@/components/WorkPagePreloader";
 import { work } from "@/content/work";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -29,8 +30,15 @@ export default async function WorkPage({
   const item = work.find((entry) => entry.slug === slug);
   if (!item) notFound();
 
+  const allImages = [
+    item.posterSrc,
+    item.clientLogo,
+    ...item.visuals,
+  ].filter((img): img is string => img !== undefined && typeof img === 'string');
+
   return (
     <>
+      <WorkPagePreloader images={allImages} />
       <Header />
       <main className="site-rail-offset mx-auto max-w-5xl px-5 pt-32 pb-24 md:px-8">
         <p className="font-mono text-[11px] tracking-[0.18em] uppercase" style={{ color: '#0D0D11' }}>
