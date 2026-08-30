@@ -14,7 +14,7 @@ export function WorkDrawer({ brandShots = [] }: { brandShots: string[] }) {
     <div ref={containerRef} className="w-full relative bg-void">
       {/* Title */}
       <div className="w-full py-16 sticky top-20 z-10 bg-void flex justify-center items-center">
-        <h2 className="font-display text-5xl md:text-8xl text-center text-red uppercase tracking-tight">
+        <h2 className="font-display text-5xl md:text-8xl text-center uppercase tracking-tight" style={{ color: '#0D0D11' }}>
           Our Work
         </h2>
       </div>

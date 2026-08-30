@@ -71,7 +71,7 @@ export function SideRail({ id, cue, axis = "x", invert = false, children }: Prop
       id={id}
       className={`relative bg-void ${axis === "x" ? "overflow-x-auto md:overflow-hidden" : "overflow-y-auto md:overflow-hidden"}`}
     >
-      <p className="pointer-events-none absolute top-6 left-5 z-10 font-mono text-[12px] tracking-[0.28em] text-red uppercase md:left-10">
+      <p className="pointer-events-none absolute top-6 left-5 z-10 font-mono text-[12px] tracking-[0.28em] uppercase md:left-10" style={{ color: '#0D0D11' }}>
         {cue}
       </p>
       <div ref={track} className={trackClass}>

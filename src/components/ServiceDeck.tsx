@@ -21,13 +21,13 @@ export function ServiceDeck() {
             key={service.id}
             edgeSensitivity={30}
             glowColor="0 100 50"
-            backgroundColor="#b61d22"
+            backgroundColor="#0D0D11"
             borderRadius={24}
             glowRadius={40}
             glowIntensity={1.0}
             coneSpread={25}
             animated={true}
-            colors={['#FFF8F2', '#b61d22', '#FFF8F2']}
+            colors={['#FFF8F2', '#0D0D11', '#FFF8F2']}
             className="w-full h-full"
           >
             <div className="p-8 md:p-10 h-full flex flex-col items-start bg-transparent text-void">

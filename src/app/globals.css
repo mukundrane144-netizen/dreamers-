@@ -12,14 +12,14 @@
 }
 
 :root {
-  --paper: #b61d22;
-  --void: #FFF8F2;
-  --ink: #b61d22;
-  --white: #b61d22;
-  --red: #b61d22;
-  --sky: #FFF8F2;
+  --paper: #F7F2E6;
+  --void: #0D0D11;
+  --ink: #0D0D11;
+  --white: #F7F2E6;
+  --red: #F53105;
+  --sky: #F7F2E6;
   --muted: color-mix(in srgb, var(--paper) 58%, var(--void));
-  --cream: var(--void);
+  --cream: var(--white);
   --gold: var(--red);
   --tally: var(--red);
   --gel: var(--red);

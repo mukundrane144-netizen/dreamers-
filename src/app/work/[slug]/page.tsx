@@ -33,7 +33,7 @@ export default async function WorkPage({
     <>
       <Header />
       <main className="site-rail-offset mx-auto max-w-5xl px-5 pt-32 pb-24 md:px-8">
-        <p className="font-mono text-[11px] tracking-[0.18em] text-red uppercase">
+        <p className="font-mono text-[11px] tracking-[0.18em] uppercase" style={{ color: '#0D0D11' }}>
           Case study · {item.client} · {item.year}
         </p>
         {item.clientLogo && (
@@ -53,7 +53,7 @@ export default async function WorkPage({
           {item.metrics.map((metric) => (
             <div key={metric.label}>
               <dt className="text-sm text-muted">{metric.label}</dt>
-              <dd className="mt-2 font-display text-4xl italic text-red">{metric.value}</dd>
+              <dd className="mt-2 font-display text-4xl italic" style={{ color: '#0D0D11' }}>{metric.value}</dd>
             </div>
           ))}
         </dl>

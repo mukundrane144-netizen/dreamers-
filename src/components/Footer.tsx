@@ -16,11 +16,11 @@ export function Footer() {
         <div className="flex gap-16 text-sm">
           <div className="flex flex-col gap-2">
             {site.nav.map((item) => (
-              <Link key={item.href} href={item.href} className="hover:text-red">
+              <Link key={item.href} href={item.href} className="hover:opacity-80" style={{ color: '#0D0D11' }}>
                 {item.label}
               </Link>
             ))}
-            <Link href="/contact/" className="hover:text-red">
+            <Link href="/contact/" className="hover:opacity-80" style={{ color: '#0D0D11' }}>
               Contact
             </Link>
           </div>

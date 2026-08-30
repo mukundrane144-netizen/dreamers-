@@ -22,7 +22,7 @@ export function WorkFlow({ brandShots = [] }: { brandShots: string[] }) {
   return (
     <div ref={containerRef} className="w-full py-32 flex flex-col items-center justify-center overflow-hidden">
       
-      <h2 className="font-display text-[8rem] md:text-[15rem] leading-[0.8] mb-12 text-center text-red uppercase tracking-tight">
+      <h2 className="font-display text-[8rem] md:text-[15rem] leading-[0.8] mb-12 text-center uppercase tracking-tight" style={{ color: '#0D0D11' }}>
         Work
       </h2>
 
@@ -53,7 +53,7 @@ export function WorkFlow({ brandShots = [] }: { brandShots: string[] }) {
           </motion.div>
         </div>
       ) : (
-        <p className="text-red/50 text-center">No brand shots found.</p>
+        <p className="text-center" style={{ color: 'rgba(13, 13, 17, 0.5)' }}>No brand shots found.</p>
       )}
     </div>
   );

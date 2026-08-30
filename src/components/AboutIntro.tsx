@@ -28,11 +28,11 @@ export function AboutIntro() {
   return (
     <section id="about" className="w-full px-5 py-32 md:px-10 lg:px-20 bg-void flex justify-center" ref={container}>
       <div className="max-w-5xl mx-auto space-y-12">
-        <h2 className="reveal-p font-display text-5xl md:text-7xl lg:text-8xl text-red mb-16 leading-tight">
+        <h2 className="reveal-p font-display text-5xl md:text-7xl lg:text-8xl mb-16 leading-tight" style={{ color: '#0D0D11' }}>
           Dreamers is a creative experiment house.
         </h2>
 
-        <div className="space-y-8 text-xl md:text-2xl text-red/80 font-sans leading-relaxed">
+        <div className="space-y-8 text-xl md:text-2xl font-sans leading-relaxed" style={{ color: 'rgba(13, 13, 17, 0.8)' }}>
           <p className="reveal-p">
             built for brands that want to do more than simply exist in their category. We work with ambitious businesses to find what makes them interesting, what makes them different, and where there is an opportunity to take them further.
           </p>
@@ -53,7 +53,7 @@ export function AboutIntro() {
             Dreamers is for brands that are willing to question what already exists and curious enough to see what could exist instead. We bring the thinking, the making and the willingness to experiment.
           </p>
 
-          <p className="reveal-p font-bold text-red mt-12 text-3xl md:text-5xl font-display">
+          <p className="reveal-p font-bold mt-12 text-3xl md:text-5xl font-display" style={{ color: '#0D0D11' }}>
             You bring the ambition.
           </p>
           

@@ -112,7 +112,7 @@ export function HomeExperience({ brandShots = [] }: { brandShots?: string[] }) {
       <BrandWall />
       <JourneyMap />
       <section id="content-library" className="curved-section bg-void px-5 py-28 md:px-10 overflow-hidden relative z-10 rounded-b-[4rem]">
-        <h2 className="font-display text-4xl sm:text-5xl md:text-7xl mb-12 text-center text-red">
+        <h2 className="font-display text-4xl sm:text-5xl md:text-7xl mb-12 text-center" style={{ color: '#0D0D11' }}>
           Our Work
         </h2>
         {brandShots.length > 0 ? (
@@ -126,7 +126,7 @@ export function HomeExperience({ brandShots = [] }: { brandShots?: string[] }) {
             showCaption
           />
         ) : (
-          <p className="text-red/50 text-center py-20">No brand shots found in public folder.</p>
+          <p className="text-center py-20" style={{ color: 'rgba(13, 13, 17, 0.5)' }}>No brand shots found in public folder.</p>
         )}
       </section>
 

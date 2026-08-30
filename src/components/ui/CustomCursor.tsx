@@ -33,12 +33,13 @@ export function CustomCursor() {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 w-8 h-8 rounded-full border-2 border-red pointer-events-none z-[9999] mix-blend-difference hidden md:flex items-center justify-center"
+      className="fixed top-0 left-0 w-8 h-8 rounded-full border-2 pointer-events-none z-[9999] mix-blend-difference hidden md:flex items-center justify-center"
+      style={{ borderColor: '#0D0D11' }}
       animate={{
         x: mousePosition.x - 16,
         y: mousePosition.y - 16,
         scale: isPointer ? 1.5 : 1,
-        backgroundColor: isPointer ? "rgba(182, 29, 34, 0.2)" : "transparent",
+        backgroundColor: isPointer ? "rgba(13, 13, 17, 0.2)" : "transparent",
       }}
       transition={{
         type: "spring",
@@ -47,7 +48,7 @@ export function CustomCursor() {
         mass: 0.5,
       }}
     >
-      <div className="w-1.5 h-1.5 bg-red rounded-full" />
+      <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: '#0D0D11' }} />
     </motion.div>
   );
 }

@@ -54,7 +54,7 @@ export function FilmGate() {
         content:
           !thumb && item.igCode ? (
             <div className="flex h-full flex-col justify-end bg-gradient-to-b from-void to-gate p-6 text-left">
-              <p className="font-mono text-[10px] tracking-[0.18em] text-red uppercase">{item.client}</p>
+              <p className="font-mono text-[10px] tracking-[0.18em] uppercase" style={{ color: '#0D0D11' }}>{item.client}</p>
               <p className="mt-3 font-display text-2xl leading-tight text-paper">{item.title}</p>
               <p className="mt-2 text-xs text-white/50">Instagram reel</p>
             </div>
@@ -77,7 +77,8 @@ export function FilmGate() {
             <button
               key={item.id}
               type="button"
-              className={lane === item.id ? "text-red" : "text-white/45"}
+              className={lane === item.id ? "text-white/45" : "text-white/45"}
+              style={{ color: lane === item.id ? '#0D0D11' : 'rgba(255, 255, 255, 0.45)' }}
               onClick={() => setLane(item.id)}
             >
               {item.label}

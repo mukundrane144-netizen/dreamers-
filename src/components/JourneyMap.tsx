@@ -97,7 +97,7 @@ export function JourneyMap() {
       <div className="journey-map__sticky">
         <div className="journey-map__copy pointer-events-none">
           <span className="journey-map__cue">Our Process</span>
-          <h2 className="font-display text-4xl sm:text-5xl md:text-7xl text-white mt-2 drop-shadow-md">How We Work</h2>
+          <h2 className="font-display text-4xl sm:text-5xl md:text-7xl mt-2 drop-shadow-md" style={{ color: '#F7F2E6' }}>How We Work</h2>
         </div>
 
         <div className="journey-map__stage">
@@ -117,7 +117,7 @@ export function JourneyMap() {
                 >
                   <div className="journey-station__dot" />
                   <div className="journey-station__name drop-shadow-md">
-                    <span className="text-sm text-red-500 tracking-widest uppercase block mb-1">{journey.kicker}</span>
+                    <span className="text-sm tracking-widest uppercase block mb-1" style={{ color: '#0D0D11' }}>{journey.kicker}</span>
                     {journey.title}
                   </div>
                   <div className="journey-station__body drop-shadow-md bg-void/80 p-2 rounded backdrop-blur-sm">

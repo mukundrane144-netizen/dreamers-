@@ -7,8 +7,8 @@ import { MousePointer2, Hand, Square, Type as TypeIcon } from "lucide-react";
 export function CanvasHero() {
   const containerRef = useRef<HTMLDivElement>(null);
   
-  // Motion values
-  const x = useMotionValue(0);
+  // Motion values - start at x 400
+  const x = useMotionValue(400);
   const y = useMotionValue(0);
   const width = useMotionValue(600);
   const height = useMotionValue(250);
@@ -143,7 +143,7 @@ export function CanvasHero() {
     <section 
       ref={containerRef}
       onPointerDown={handleBgPointerDown}
-      className="hero-stage relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-void touch-none"
+      className="hero-stage relative flex min-h-[100dvh] w-full flex-col items-center justify-start overflow-hidden bg-void touch-none pt-[25vh]"
     >
       {/* Background Canvas Dot Grid */}
       <div className="absolute inset-0 z-0 opacity-[0.05]" 

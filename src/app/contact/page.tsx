@@ -54,7 +54,8 @@ export default function ContactPage() {
           </label>
           <button
             type="submit"
-            className="mt-4 inline-flex h-12 min-w-[9.5rem] items-center justify-center rounded-[var(--radius-btn)] bg-red px-7 text-[13px] font-medium tracking-[0.04em] text-[#FFF8F2] hover:opacity-90"
+            className="mt-4 inline-flex h-12 min-w-[9.5rem] items-center justify-center rounded-[var(--radius-btn)] px-7 text-[13px] font-medium tracking-[0.04em] text-white hover:opacity-90"
+            style={{ backgroundColor: '#0D0D11' }}
           >
             Send
           </button>

@@ -36,12 +36,12 @@ export function SmallAbout() {
   return (
     <section 
       ref={container} 
-      className="bg-[#FFF8F2] py-24 md:py-40 overflow-hidden relative z-10 w-full"
+      className="bg-[#F7F2E6] py-24 md:py-40 overflow-hidden relative z-10 w-full"
     >
       <div className="w-[90%] mx-auto">
-        <h3 className="font-mono text-sm tracking-widest uppercase mb-12 text-[#B61D22] opacity-60">About Us</h3>
+        <h3 className="font-mono text-sm tracking-widest uppercase mb-12 opacity-60" style={{ color: '#0D0D11' }}>About Us</h3>
         
-        <div ref={textRef} className="font-display text-3xl md:text-5xl lg:text-[4rem] leading-[1.1] tracking-tight w-full text-[#B61D22]">
+        <div ref={textRef} className="font-display text-3xl md:text-5xl lg:text-[4rem] leading-[1.1] tracking-tight w-full" style={{ color: '#0D0D11' }}>
           {words.map((word, i) => (
             <span key={i} className="reveal-word inline-block mr-[0.2em] md:mr-[0.25em]">
               {word}
