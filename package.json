@@ -3,12 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-  "dev": "next dev",
-  "build": "next build --webpack",
-  "start": "next start",
-  "lint": "eslint",
-  "record:demo": "powershell -ExecutionPolicy Bypass -File scripts/record-demo.ps1"
-},
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint",
+    "record:demo": "powershell -ExecutionPolicy Bypass -File scripts/record-demo.ps1"
+  },
   "dependencies": {
     "@fontsource/open-sauce-one": "^5.3.0",
     "@gsap/react": "^2.1.2",
