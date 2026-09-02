@@ -52,12 +52,8 @@ function VideoSlide({ src, isActive }: { src: string; isActive: boolean }) {
 
   React.useEffect(() => {
     if (!videoRef.current) return;
-    if (isActive) {
-      videoRef.current.play().catch(() => {});
-    } else {
-      videoRef.current.pause();
-    }
-  }, [isActive]);
+    videoRef.current.play().catch(() => {});
+  }, []);
 
   return (
     <video
@@ -67,7 +63,8 @@ function VideoSlide({ src, isActive }: { src: string; isActive: boolean }) {
       loop
       muted
       playsInline
-      preload="none"
+      autoPlay
+      preload="metadata"
     />
   );
 }
@@ -352,7 +349,7 @@ export function CoverflowCarousel({
                     </div>
                   )
                 ) : slide.src.match(/\.(mp4|mov|webm)$/i) ? (
-                  <VideoSlide src={slide.src} isActive={index === selected} />
+                  <VideoSlide src={slide.src} isActive={true} />
                 ) : (
                   <Image
                     src={slide.src}

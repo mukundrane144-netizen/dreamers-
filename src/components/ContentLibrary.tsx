@@ -1,145 +1,192 @@
 "use client";
-import { useRef, useState, useEffect } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRef, useState, useEffect, useCallback, useMemo } from "react";
 import Image from "next/image";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 interface ContentLibraryProps {
   brandShots?: string[];
 }
 
-export function ContentLibrary({ brandShots = [] }: ContentLibraryProps) {
-  const container = useRef<HTMLDivElement>(null);
-  const [isLoading, setIsLoading] = useState(true);
+function VideoPlayer({ src }: { src: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [hasError, setHasError] = useState(false);
+  const [shouldLoad, setShouldLoad] = useState(false);
 
   useEffect(() => {
-    if (brandShots.length === 0) {
-      setIsLoading(false);
-      return;
-    }
+    const container = containerRef.current;
+    if (!container) return;
 
-    let loadedCount = 0;
-    const totalCount = brandShots.length;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+        }
+      },
+      { threshold: 0.1, rootMargin: "300px" },
+    );
 
-    const checkAllLoaded = () => {
-      if (loadedCount === totalCount) {
-        setIsLoading(false);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !shouldLoad) return;
+
+    video.load();
+
+    const handleCanPlay = () => {
+      setIsLoaded(true);
+      const rect = containerRef.current?.getBoundingClientRect();
+      if (rect && rect.top < window.innerHeight && rect.bottom > 0) {
+        video.play().catch(() => {});
       }
     };
 
-    brandShots.forEach((src) => {
-      const isVideo = src.match(/\.(mp4|mov|webm)$/i);
+    video.addEventListener("canplay", handleCanPlay);
+    return () => video.removeEventListener("canplay", handleCanPlay);
+  }, [shouldLoad]);
 
-      if (isVideo) {
-        const video = document.createElement("video");
-        video.onloadedmetadata = () => {
-          loadedCount++;
-          checkAllLoaded();
-        };
-        video.onerror = () => {
-          loadedCount++;
-          checkAllLoaded();
-        };
-        video.src = src;
-      } else {
-        const img = new (window.Image as any)();
-        img.onload = () => {
-          loadedCount++;
-          checkAllLoaded();
-        };
-        img.onerror = () => {
-          loadedCount++;
-          checkAllLoaded();
-        };
-        img.src = src;
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !isLoaded) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.1 },
+    );
+
+    observer.observe(containerRef.current!);
+    return () => observer.disconnect();
+  }, [isLoaded]);
+
+  const handleClick = useCallback(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (video.paused) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, []);
+
+  return (
+    <div ref={containerRef} className="w-full h-full relative">
+      {!isLoaded && !hasError && (
+        <div className="absolute inset-0 flex items-center justify-center bg-white/5">
+          {shouldLoad && (
+            <div className="w-8 h-8 border-2 border-white/20 border-t-white/60 rounded-full animate-spin" />
+          )}
+        </div>
+      )}
+      {hasError && (
+        <div className="absolute inset-0 flex items-center justify-center bg-white/5 text-white/40 text-sm">
+          Video unavailable
+        </div>
+      )}
+      <video
+        ref={videoRef}
+        src={shouldLoad ? src : undefined}
+        className="w-full h-full object-cover cursor-pointer"
+        muted
+        loop
+        playsInline
+        preload="auto"
+        onError={() => setHasError(true)}
+        onClick={handleClick}
+        style={{ opacity: isLoaded ? 1 : 0 }}
+      />
+    </div>
+  );
+}
+
+function LazyImage({ src, alt }: { src: string; alt: string }) {
+  const imgRef = useRef<HTMLDivElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const container = imgRef.current;
+    if (!container) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" },
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={imgRef} className="w-full h-full relative">
+      {shouldLoad ? (
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes="(max-width: 768px) 50vw, 25vw"
+          className="object-cover"
+          quality={85}
+        />
+      ) : (
+        <div className="absolute inset-0 bg-white/5" />
+      )}
+    </div>
+  );
+}
+
+export function ContentLibrary({ brandShots = [] }: ContentLibraryProps) {
+  const gridItems = useMemo(() => {
+    return brandShots.map((src, idx) => {
+      const isVideo = src.match(/\.(mp4|mov|webm)$/i);
+      const isIframe =
+        src.includes("youtube.com") || src.includes("instagram.com");
+
+      let spanClass = "col-span-1 row-span-1";
+      let aspectClass = "aspect-square";
+
+      if (idx % 7 === 0) {
+        spanClass = "col-span-1 md:col-span-2 row-span-1 md:row-span-2";
+        aspectClass = "aspect-square";
+      } else if (idx % 5 === 0) {
+        spanClass = "col-span-1 md:col-span-2 row-span-1";
+        aspectClass = "aspect-video";
+      } else if (idx % 3 === 0) {
+        spanClass = "col-span-1 row-span-1 md:row-span-2";
+        aspectClass = "aspect-[9/16]";
       }
+
+      return { src, isVideo, isIframe, spanClass, aspectClass };
     });
   }, [brandShots]);
 
-  useGSAP(
-    () => {
-      gsap.utils.toArray<HTMLElement>(".bento-item").forEach((el) => {
-        gsap.from(el, {
-          y: 80,
-          opacity: 0,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 90%",
-          },
-        });
-      });
-    },
-    { scope: container },
-  );
-
-  const gridItems = brandShots.map((src, idx) => {
-    const isVideo = src.match(/\.(mp4|mov|webm)$/i);
-    const isIframe =
-      src.includes("youtube.com") || src.includes("instagram.com");
-    let spanClass = "col-span-1 row-span-1";
-    let aspectClass = "aspect-square";
-    if (idx % 7 === 0) {
-      spanClass = "col-span-1 md:col-span-2 row-span-1 md:row-span-2";
-      aspectClass = "aspect-square";
-    } else if (idx % 5 === 0) {
-      spanClass = "col-span-1 md:col-span-2 row-span-1";
-      aspectClass = "aspect-video";
-    } else if (idx % 3 === 0) {
-      spanClass = "col-span-1 row-span-1 md:row-span-2";
-      aspectClass = "aspect-[9/16]";
-    }
-
-    return { src, isVideo, isIframe, spanClass, aspectClass };
-  });
-
   return (
-    <section
-      id="content-library"
-      className="bg-void px-5 py-28 md:px-10"
-      ref={container}
-    >
+    <section id="work" className="bg-void px-5 py-28 md:px-10">
       <div className="mx-auto max-w-7xl flex flex-col items-center">
         <h2 className="font-display text-5xl md:text-7xl mb-12 text-center">
           Our Work
         </h2>
 
-        {isLoading ? (
-          <div className="flex flex-col items-center justify-center py-20">
-            <svg
-              className="w-16 h-16 text-white/60 mb-4"
-              viewBox="0 0 60 20"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <style>{`
-                @keyframes bounce {
-                  0%, 100% { opacity: 0.3; transform: translateY(0); }
-                  50% { opacity: 1; transform: translateY(-8px); }
-                }
-                .dot {
-                  fill: currentColor;
-                  animation: bounce 1.4s infinite;
-                }
-                .dot:nth-child(1) { animation-delay: 0s; }
-                .dot:nth-child(2) { animation-delay: 0.2s; }
-                .dot:nth-child(3) { animation-delay: 0.4s; }
-              `}</style>
-              <circle className="dot" cx="10" cy="10" r="4" />
-              <circle className="dot" cx="30" cy="10" r="4" />
-              <circle className="dot" cx="50" cy="10" r="4" />
-            </svg>
-            <p className="text-sm text-white/50">Loading content...</p>
-          </div>
-        ) : gridItems.length > 0 ? (
-          <div className="w-full grid grid-cols-2 md:grid-cols-4 auto-rows-max gap-4 md:gap-6 mt-8 md:grid-auto-flow-dense">
+        {gridItems.length > 0 ? (
+          <div className="w-full grid grid-cols-2 md:grid-cols-4 auto-rows-max gap-4 md:gap-6 mt-8">
             {gridItems.map((item, i) => (
               <div
-                key={`${item.src}:${i}`}
-                className={`group bento-item relative rounded-2xl overflow-hidden border border-white/10 bg-white/5 ${item.spanClass} ${item.aspectClass}`}
+                key={i}
+                className={`group relative rounded-2xl overflow-hidden border border-white/10 bg-white/5 ${item.spanClass} ${item.aspectClass}`}
               >
                 {item.isIframe ? (
                   <iframe
@@ -147,25 +194,12 @@ export function ContentLibrary({ brandShots = [] }: ContentLibraryProps) {
                     className="w-full h-full border-0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
-                  ></iframe>
+                    loading="lazy"
+                  />
                 ) : item.isVideo ? (
-                  <video
-                    src={item.src}
-                    className="w-full h-full object-cover"
-                    muted
-                    loop
-                    playsInline
-                    preload="auto"
-                    autoPlay
-                  />
+                  <VideoPlayer src={item.src} />
                 ) : (
-                  <Image
-                    src={item.src}
-                    alt="Brand Shot"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover"
-                  />
+                  <LazyImage src={item.src} alt="Brand Shot" />
                 )}
               </div>
             ))}

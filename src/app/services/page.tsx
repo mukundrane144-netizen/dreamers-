@@ -6,7 +6,7 @@ export default function ServicesPage() {
   return (
     <main className="bg-void text-paper min-h-screen">
       <Header />
-      <div className="py-20">
+      <div className="pt-16 pb-20">
         <ServiceDeck />
       </div>
       <Footer />

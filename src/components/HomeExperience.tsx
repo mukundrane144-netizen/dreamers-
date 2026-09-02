@@ -131,11 +131,13 @@ export function HomeExperience({ brandShots = [] }: { brandShots?: string[] }) {
         </h2>
         {brandShots.length > 0 ? (
           <CoverflowCarousel
-            slides={brandShots.map((src) => ({
-              src,
-              alt: "Brand Shot",
-              title: "Featured Brand Work",
-            }))}
+            slides={brandShots
+              .filter((src) => !src.match(/\.(mp4|mov|webm)$/i))
+              .map((src) => ({
+                src,
+                alt: "Brand Shot",
+                title: "Featured Brand Work",
+              }))}
             showNavigation
             showCaption
           />

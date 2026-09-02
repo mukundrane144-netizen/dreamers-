@@ -1,16 +1,5 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: "Catchy Mager";
-  src:
-    url("/fonts/CatchyMager.woff2") format("woff2"),
-    url("/fonts/CatchyMager.woff") format("woff"),
-    url("/fonts/CatchyMager.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   --paper: #f7f2e6;
   --void: #0d0d11;
@@ -385,6 +374,19 @@ details summary::-webkit-details-marker {
   .glass-card:hover {
     transform: none;
   }
+}
+
+.bento-item {
+  contain: layout style paint;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.bento-item video,
+.bento-item img {
+  transform: translateZ(0);
+  will-change: auto;
 }
 
 @keyframes shooting-star {

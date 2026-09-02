@@ -6,7 +6,7 @@ export default function AboutPage() {
     <div className="bg-void text-paper min-h-screen flex flex-col">
       <Header />
 
-      <main className="flex-1 flex flex-col items-center justify-center px-5 py-32 md:px-10 lg:px-20 mt-20">
+      <main className="flex-1 flex flex-col items-center justify-center px-5 py-32 md:px-10 lg:px-20">
         <div className="max-w-4xl w-full mx-auto space-y-12">
           <h1
             className="font-display text-5xl md:text-7xl lg:text-8xl mb-16"

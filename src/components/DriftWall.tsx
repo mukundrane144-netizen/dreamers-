@@ -107,6 +107,7 @@ export default function DriftWall({
   const [activeId, setActiveId] = useState<string | null>(null);
   const activeIdRef = useRef<string | null>(null);
   const [reduced, setReduced] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     setReduced(prefersReducedMotion());
@@ -140,7 +141,19 @@ export default function DriftWall({
       setContainerHeight(entry.contentRect.height || 600);
     });
     ro.observe(containerRef.current);
-    return () => ro.disconnect();
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.01, rootMargin: "100px" },
+    );
+    io.observe(containerRef.current);
+
+    return () => {
+      ro.disconnect();
+      io.disconnect();
+    };
   }, []);
 
   const baseVelocities = useMemo(() => {
@@ -171,6 +184,15 @@ export default function DriftWall({
   );
 
   useEffect(() => {
+    if (!isVisible) {
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+      lastTsRef.current = null;
+      return;
+    }
+
     const animate = (ts: number) => {
       if (lastTsRef.current === null) lastTsRef.current = ts;
       const dt = Math.min(0.05, Math.max(0, ts - lastTsRef.current) / 1000);
@@ -231,6 +253,7 @@ export default function DriftWall({
     parallax,
     reduced,
     applyPlaneTransform,
+    isVisible,
   ]);
 
   const activate = useCallback((id: string, index: number) => {

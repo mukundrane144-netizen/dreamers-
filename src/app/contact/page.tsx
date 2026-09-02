@@ -17,7 +17,7 @@ export default function ContactPage() {
   return (
     <>
       <Header />
-      <main className="site-rail-offset mx-auto max-w-3xl bg-void px-5 pt-32 pb-24 md:px-10">
+      <main className="site-rail-offset mx-auto max-w-3xl bg-void px-5 pt-24 pb-24 md:px-10">
         <h1 className="font-display text-5xl italic md:text-7xl">
           We’re always up for a good coffee chat
         </h1>

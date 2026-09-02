@@ -19,8 +19,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.6,
     },
+    {
+      url: `${site.url}/work/`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    },
     ...work.map((item) => ({
-      url: `${site.url}/work/${item.slug}/`,
+      url: `${site.url}/case-studies/${item.slug}/`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.7,

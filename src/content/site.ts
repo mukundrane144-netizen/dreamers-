@@ -21,10 +21,10 @@ export const site = {
   ],
   nav: [
     { label: "Home", href: "/" },
-    { label: "Work", href: "/content-library" },
+    { label: "Work", href: "/work" },
+    { label: "Case Studies", href: "/case-studies" },
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
-    { label: "Case Studies", href: "/case-studies" },
   ],
 } as const;
 
@@ -32,7 +32,7 @@ export const hero = {
   lines: ["every idea starts with a", '"what if?"'],
   aside:
     "Dreamers is a growth marketing partner for ambitious brands — combining creative thinking, content, strategy and performance to turn attention into measurable growth.",
-  scroll: "Work",
+  scroll: "Case Studies",
 } as const;
 
 export const aboutIntro = {

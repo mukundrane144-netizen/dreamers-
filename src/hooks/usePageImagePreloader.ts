@@ -13,14 +13,6 @@ const pageImageLists: Record<string, string[]> = {
   about: ["/about-images/img1.jpg", "/about-images/img2.jpg"],
   services: ["/services-images/img1.jpg", "/services-images/img2.jpg"],
   work: ["/work-images/img1.jpg", "/work-images/img2.jpg"],
-  "case-studies": [
-    "/case-studies-images/img1.jpg",
-    "/case-studies-images/img2.jpg",
-  ],
-  "content-library": [
-    "/content-library-images/img1.jpg",
-    "/content-library-images/img2.jpg",
-  ],
   contact: ["/contact-images/img1.jpg", "/contact-images/img2.jpg"],
 };
 

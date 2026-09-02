@@ -1,16 +1,9 @@
 import { HomeExperience } from "@/components/HomeExperience";
 import { HomePagePreloader } from "@/components/HomePagePreloader";
+import { getBrandShots } from "@/lib/getBrandShots";
 
 export default function Home() {
-  const brandShots: string[] = [
-    "/brand-shots/shvetah 2 .jpg.jpeg",
-    "/brand-shots/shvetah 3 .jpg.jpeg",
-    "/brand-shots/wrap 2 .JPG.jpeg",
-    "/brand-shots/IMG_9181.JPG.jpeg",
-    "/brand-shots/bouche 2 .jpg.jpeg",
-    "/brand-shots/meir living 1 .jpg.jpeg",
-    "/brand-shots/meir living 2 .jpg.jpeg",
-  ];
+  const brandShots = getBrandShots();
 
   const heroImages = [
     "/landing/DSC07028 2.jpg.jpeg",

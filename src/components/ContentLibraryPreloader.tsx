@@ -22,10 +22,11 @@ export function ContentLibraryPreloader({
         if (isVideo) {
           return new Promise<void>((resolve) => {
             const video = document.createElement("video");
-            video.onloadedmetadata = () => resolve();
+            video.crossOrigin = "anonymous";
+            video.oncanplay = () => resolve();
             video.onerror = () => resolve();
-            video.preload = "auto";
             video.src = src;
+            video.load();
           });
         }
 

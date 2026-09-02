@@ -13,7 +13,7 @@ export function Header() {
   return (
     <>
       <header className="site-header bg-void/90 backdrop-blur-md border-b border-paper/10 sticky top-0 z-50 transition-colors duration-300">
-        <div className="site-rail-offset mx-auto flex max-w-[1600px] items-center justify-center md:justify-between gap-6 px-5 py-4 md:px-10">
+        <div className="site-rail-offset mx-auto flex max-w-[1600px] items-center justify-center md:justify-between gap-6 px-5 py-3 md:px-10">
           {/* Classic Navbar for Desktop */}
           <nav className="hidden md:flex items-center gap-8 text-paper text-sm uppercase tracking-wider">
             {site.nav.map((item) => (

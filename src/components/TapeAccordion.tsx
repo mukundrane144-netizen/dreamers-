@@ -8,7 +8,7 @@ import { work } from "@/content/work";
 const items = work.map((item) => ({
   image: item.visuals[0],
   label: item.client,
-  link: `/work/${item.slug}/`,
+  link: `/case-studies/${item.slug}/`,
   alt: item.title,
 }));
 

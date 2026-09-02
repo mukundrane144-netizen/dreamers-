@@ -26,16 +26,16 @@ export function JourneyMap() {
       const trackWidth = 3600;
       const scrollDist = trackWidth - window.innerWidth;
 
-      // Animate the track purely based on the section's scroll progress (no pin:true)
       const scrollTween = gsap.to(trackEl, {
         x: -scrollDist,
         ease: "none",
         scrollTrigger: {
           trigger: container.current,
           start: "top top",
-          end: "bottom bottom", // Scrubs exactly until the container finishes scrolling
-          scrub: 1,
+          end: "bottom bottom",
+          scrub: 0.5,
           invalidateOnRefresh: true,
+          fastScrollEnd: true,
         },
       });
 
@@ -54,8 +54,9 @@ export function JourneyMap() {
               trigger: container.current,
               start: "top top",
               end: "bottom bottom",
-              scrub: 1,
+              scrub: 0.5,
               invalidateOnRefresh: true,
+              fastScrollEnd: true,
             },
           });
         } catch (e) {
@@ -72,9 +73,10 @@ export function JourneyMap() {
             start: () =>
               `top+=${Math.max(0, station.offsetLeft - window.innerWidth / 2)} top`,
             end: () => `top+=${station.offsetLeft + 200} top`,
-            scrub: true,
+            scrub: 0.5,
             toggleClass: { targets: station, className: "is-on" },
             invalidateOnRefresh: true,
+            fastScrollEnd: true,
           },
         });
       });

@@ -41,8 +41,8 @@ export function GlobalPreloader() {
       "/about",
       "/services",
       "/contact",
+      "/work",
       "/case-studies",
-      "/content-library",
     ];
 
     routes.forEach((route) => {
@@ -62,7 +62,7 @@ export function GlobalPreloader() {
     if (preloadedPages.has(pageKey)) return;
     preloadedPages.add(pageKey);
 
-    if (pathname === "/case-studies") {
+    if (pathname === "/work") {
       import("@/components/TapeAccordion").catch(() => {});
     }
 
@@ -70,11 +70,11 @@ export function GlobalPreloader() {
       import("@/components/ServiceDeck").catch(() => {});
     }
 
-    if (pathname === "/content-library") {
+    if (pathname === "/work") {
       import("@/components/ContentLibrary").catch(() => {});
     }
 
-    if (pathname?.startsWith("/work/")) {
+    if (pathname?.startsWith("/case-studies/")) {
       import("@/components/CaseFrame").catch(() => {});
     }
 
