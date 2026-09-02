@@ -24,29 +24,29 @@ export function Footer() {
     <footer className="site-footer site-rail-offset relative overflow-hidden bg-void text-paper">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-paper/[0.02] to-transparent" />
 
-      <div className="relative border-t border-paper/10 px-5 py-16 md:px-10 md:py-20">
+      <div className="relative border-t border-paper/10 px-5 py-12 md:px-10 md:py-16">
         <div className="mx-auto max-w-[1600px]">
-          <div className="flex flex-col gap-16 lg:flex-row lg:items-start lg:justify-between lg:gap-24">
+          <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-24">
             <div className="lg:max-w-md">
               <Logo
                 href="/"
                 variant="outline"
                 className="h-12 transition-opacity hover:opacity-80 md:h-14"
               />
-              <p className="mt-5 text-base leading-relaxed text-paper/80 md:text-lg">
+              <p className="mt-4 text-base leading-relaxed text-paper/80 md:text-lg">
                 Have a dream, let's build it.
               </p>
-              <p className="mt-2 text-sm leading-7 text-muted">
+              <p className="mt-1 text-sm leading-7 text-muted">
                 {site.tagline}
               </p>
             </div>
 
-            <div className="flex flex-col gap-12 sm:flex-row sm:gap-16 lg:gap-20">
-              <div className="space-y-5">
+            <div className="flex flex-col gap-10 sm:flex-row sm:gap-16 lg:gap-20">
+              <div className="space-y-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-paper/50">
                   Navigation
                 </p>
-                <nav className="flex flex-col gap-3">
+                <nav className="flex flex-col gap-2">
                   {site.nav.map((item) => (
                     <Link
                       key={item.href}
@@ -83,11 +83,11 @@ export function Footer() {
                 </nav>
               </div>
 
-              <div className="space-y-5">
+              <div className="space-y-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-paper/50">
                   Connect
                 </p>
-                <div className="space-y-3">
+                <div className="space-y-2">
                   <a
                     href={`mailto:${site.email}`}
                     className="block text-sm text-paper/80 transition-colors hover:text-paper"
@@ -96,7 +96,7 @@ export function Footer() {
                   </a>
                   <p className="text-sm text-muted">{site.locationLabel}</p>
 
-                  <div className="flex gap-3 pt-3">
+                  <div className="flex gap-3 pt-2">
                     {socialLinks.map((social) => {
                       const Icon =
                         social.name === "LinkedIn" ? FaLinkedin : FaInstagram;
@@ -119,7 +119,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="mt-16 border-t border-paper/10 pt-8">
+          <div className="mt-12 border-t border-paper/10 pt-6">
             <p className="text-center text-xs text-muted sm:text-left">
               © {new Date().getFullYear()} {site.legalName}. All rights
               reserved.
