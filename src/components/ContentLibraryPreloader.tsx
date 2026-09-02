@@ -10,11 +10,9 @@ export function ContentLibraryPreloader({
   images,
 }: ContentLibraryPreloaderProps) {
   useEffect(() => {
-    const imageFiles = images
-      .filter(
-        (src) => !src.includes("youtube.com") && !src.includes("instagram.com"),
-      )
-      .slice(0, 12);
+    const imageFiles = images.filter(
+      (src) => !src.includes("youtube.com") && !src.includes("instagram.com"),
+    );
 
     Promise.all(
       imageFiles.map((src) => {
@@ -22,7 +20,13 @@ export function ContentLibraryPreloader({
           src.includes(".mp4") || src.includes(".mov") || src.includes(".webm");
 
         if (isVideo) {
-          return Promise.resolve();
+          return new Promise<void>((resolve) => {
+            const video = document.createElement("video");
+            video.onloadedmetadata = () => resolve();
+            video.onerror = () => resolve();
+            video.preload = "auto";
+            video.src = src;
+          });
         }
 
         return new Promise<void>((resolve) => {

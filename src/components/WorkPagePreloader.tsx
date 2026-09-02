@@ -8,14 +8,12 @@ interface WorkPagePreloaderProps {
 
 export function WorkPagePreloader({ images }: WorkPagePreloaderProps) {
   useEffect(() => {
-    const firstTwo = images
-      .slice(0, 2)
-      .filter(
-        (img): img is string => img !== undefined && typeof img === "string",
-      );
+    const validImages = images.filter(
+      (img): img is string => img !== undefined && typeof img === "string",
+    );
 
     Promise.all(
-      firstTwo.map((src) => {
+      validImages.map((src) => {
         return new Promise<void>((resolve) => {
           const img = new Image();
           img.onload = () => resolve();
