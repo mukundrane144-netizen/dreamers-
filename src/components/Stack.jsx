@@ -25,7 +25,14 @@ export default function Stack({
 
   const onPointerDown = (event, index) => {
     event.currentTarget.setPointerCapture(event.pointerId);
-    drag.current = { x: event.clientX, y: event.clientY, dx: 0, dy: 0, live: true, index };
+    drag.current = {
+      x: event.clientX,
+      y: event.clientY,
+      dx: 0,
+      dy: 0,
+      live: true,
+      index,
+    };
   };
 
   const onPointerMove = (event) => {
@@ -81,7 +88,11 @@ export default function Stack({
               onPointerUp={(event) => onPointerUp(event, index)}
               onPointerCancel={(event) => onPointerUp(event, index)}
             >
-              {card.img ? <img src={card.img} alt={card.alt ?? ""} draggable={false} /> : card.content}
+              {card.img ? (
+                <img src={card.img} alt={card.alt ?? ""} draggable={false} />
+              ) : (
+                card.content
+              )}
             </article>
           );
         })}

@@ -10,9 +10,19 @@ export default function ContentLibraryPage() {
   try {
     const dir = path.join(process.cwd(), "public", "brand-shots");
     const files = fs.readdirSync(dir);
+
+    const seen = new Set<string>();
     brandShots = files
-      .filter((f) => f.match(/\.(png|jpg|jpeg|gif|webp)$/i))
+      .filter((f) => f.match(/\.(png|jpg|jpeg|gif|webp|mp4|mov|webm)$/i))
       .filter((f) => !f.toLowerCase().includes("untitled design"))
+      .filter((f) => {
+        const normalized = f.toLowerCase().replace(/\.[a-z0-9]+$/i, "");
+        if (seen.has(normalized)) {
+          return false;
+        }
+        seen.add(normalized);
+        return true;
+      })
       .map((f) => `/brand-shots/${f}`);
   } catch (e) {
     console.error("Error reading brand-shots directory:", e);

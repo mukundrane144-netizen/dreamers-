@@ -12,12 +12,12 @@
 }
 
 :root {
-  --paper: #F7F2E6;
-  --void: #0D0D11;
-  --ink: #0D0D11;
-  --white: #F7F2E6;
-  --red: #F53105;
-  --sky: #F7F2E6;
+  --paper: #f7f2e6;
+  --void: #0d0d11;
+  --ink: #0d0d11;
+  --white: #f7f2e6;
+  --red: #f53105;
+  --sky: #f7f2e6;
   --muted: color-mix(in srgb, var(--paper) 58%, var(--void));
   --cream: var(--white);
   --gold: var(--red);
@@ -93,8 +93,6 @@ body {
   font-weight: 400;
   letter-spacing: -0.018em;
 }
-
-
 
 .font-display,
 h1,
@@ -318,26 +316,64 @@ details summary::-webkit-details-marker {
 }
 
 .field-grain--dots {
-  background-image: radial-gradient(color-mix(in srgb, var(--paper) 28%, transparent) 1px, transparent 1.1px);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--paper) 28%, transparent) 1px,
+    transparent 1.1px
+  );
   background-size: 20px 20px;
-  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 18%,
+    #000 82%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 18%,
+    #000 82%,
+    transparent
+  );
 }
 
 .field-grain--plus {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28'><path d='M13.5 8v11M8 13.5h11' stroke='rgba(255,252,251,0.28)' stroke-width='1' fill='none'/></svg>");
   background-size: 28px 28px;
-  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
 }
 
 .field-grain--grid {
   background-image:
-    linear-gradient(color-mix(in srgb, var(--paper) 10%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--paper) 10%, transparent) 1px, transparent 1px);
+    linear-gradient(
+      color-mix(in srgb, var(--paper) 10%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--paper) 10%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 42px 42px;
   mask-image: radial-gradient(ellipse at 50% 40%, #000 35%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 35%, transparent 80%);
+  -webkit-mask-image: radial-gradient(
+    ellipse at 50% 40%,
+    #000 35%,
+    transparent 80%
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {

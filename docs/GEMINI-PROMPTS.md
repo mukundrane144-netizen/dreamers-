@@ -29,31 +29,37 @@ LOOK:
 ## Shots (save names exactly)
 
 **SHOT A → `public/space/prop-01.png`**
+
 ```
 SHOT A. 1:1. Floating 16mm film reel, black metal flanges, a short tail of red leader hanging off the core. 3/4 view, slightly above. Void #120608. No edge print, no brand on the reel.
 ```
 
 **SHOT B → `public/space/prop-02.png`**
+
 ```
 SHOT B. 1:1. Floating matte-black cinema camera body, no brand, compact, one small red tally LED lit. 3/4 front, lens capped in black. Void #120608.
 ```
 
 **SHOT C → `public/space/prop-03.png`**
+
 ```
 SHOT C. 1:1. Floating unbranded clapperboard, sticks closed, slate face is blank plaster #F6F1EE, hinge and sticks #C8102E. 3/4 view. Void #120608. No letters on the slate.
 ```
 
 **SHOT D → `public/space/prop-04.png`** (journey card face)
+
 ```
 SHOT D. 1:1. Thick 3D slab like a physical card: 18mm deep, plaster face #F6F1EE, edges matte black, one red edge-paint on the left 4mm. Floating, 3/4, void #120608. No type on the face.
 ```
 
 **SHOT E → `public/space/prop-05.png`**
+
 ```
 SHOT E. 1:1. Floating compact LED film light, black housing, barn doors slightly open, warm tungsten throw, no brand. 3/4. Void #120608.
 ```
 
 **SHOT F → `public/space/prop-06.png`**
+
 ```
 SHOT F. 1:1. Floating geometric block: a 120mm cube, three faces visible, two faces #120608 metal, one face #C8102E. Sharp edges, no logos. Void #120608.
 ```

@@ -45,7 +45,10 @@ export type DriftWallProps = {
 };
 
 const DEFAULT_ITEMS: DriftWallItem[] = Array.from({ length: 15 }, (_, i) => {
-  const ids = [1015, 1025, 1039, 1043, 1044, 1050, 1062, 1069, 1074, 1080, 1084, 106, 110, 133, 164];
+  const ids = [
+    1015, 1025, 1039, 1043, 1044, 1050, 1062, 1069, 1074, 1080, 1084, 106, 110,
+    133, 164,
+  ];
   return {
     image: `https://picsum.photos/id/${ids[i % ids.length]}/600/400`,
     title: `Tile ${i + 1}`,
@@ -53,7 +56,8 @@ const DEFAULT_ITEMS: DriftWallItem[] = Array.from({ length: 15 }, (_, i) => {
 });
 
 const prefersReducedMotion = () =>
-  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const columnFactor = (index: number, variance: number) => {
   const pseudo = ((index * 0.6180339887 + 0.35) % 1) * 2 - 1;
@@ -122,7 +126,10 @@ export default function DriftWall({
     const unit = tileHeight + gap;
     return columnItems.map((col) => {
       const copyHeight = Math.max(unit, col.length * unit);
-      const copies = Math.max(2, Math.ceil((containerHeight * 1.6) / copyHeight) + 1);
+      const copies = Math.max(
+        2,
+        Math.ceil((containerHeight * 1.6) / copyHeight) + 1,
+      );
       return { copyHeight, copies };
     });
   }, [columnItems, tileHeight, gap, containerHeight]);
@@ -145,7 +152,9 @@ export default function DriftWall({
   }, [columnItems, speed, direction, variance]);
 
   useEffect(() => {
-    offsetsRef.current = columnMeta.map((meta, c) => meta.copyHeight * ((c * 0.37) % 1));
+    offsetsRef.current = columnMeta.map(
+      (meta, c) => meta.copyHeight * ((c * 0.37) % 1),
+    );
     velocitiesRef.current = columnItems.map(() => 0);
   }, [columnMeta, columnItems]);
 
@@ -171,9 +180,14 @@ export default function DriftWall({
       const targetX = pointerRef.current.x * maxTilt;
       const targetY = -pointerRef.current.y * maxTilt;
       const damp = 1 - Math.exp(-dt / 0.12);
-      pointerDampedRef.current.x += (targetX - pointerDampedRef.current.x) * damp;
-      pointerDampedRef.current.y += (targetY - pointerDampedRef.current.y) * damp;
-      applyPlaneTransform(pointerDampedRef.current.x, pointerDampedRef.current.y);
+      pointerDampedRef.current.x +=
+        (targetX - pointerDampedRef.current.x) * damp;
+      pointerDampedRef.current.y +=
+        (targetY - pointerDampedRef.current.y) * damp;
+      applyPlaneTransform(
+        pointerDampedRef.current.x,
+        pointerDampedRef.current.y,
+      );
 
       if (!reduced) {
         for (let c = 0; c < trackRefs.current.length; c++) {
@@ -183,8 +197,10 @@ export default function DriftWall({
           const factor = paused || hoveredColRef.current === c ? 0 : 1;
           const target = baseVelocities[c] * factor;
           const ease = 1 - Math.exp(-dt / (target === 0 ? 0.16 : 0.28));
-          velocitiesRef.current[c] += (target - velocitiesRef.current[c]) * ease;
-          let next = (offsetsRef.current[c] ?? 0) + velocitiesRef.current[c] * dt;
+          velocitiesRef.current[c] +=
+            (target - velocitiesRef.current[c]) * ease;
+          let next =
+            (offsetsRef.current[c] ?? 0) + velocitiesRef.current[c] * dt;
           next = ((next % meta.copyHeight) + meta.copyHeight) % meta.copyHeight;
           offsetsRef.current[c] = next;
           const el = trackRefs.current[c];
@@ -194,7 +210,8 @@ export default function DriftWall({
         for (let c = 0; c < trackRefs.current.length; c++) {
           const el = trackRefs.current[c];
           const meta = columnMeta[c];
-          if (el && meta) el.style.transform = `translate3d(0, ${-(offsetsRef.current[c] ?? 0)}px, 0)`;
+          if (el && meta)
+            el.style.transform = `translate3d(0, ${-(offsetsRef.current[c] ?? 0)}px, 0)`;
         }
       }
 
@@ -207,7 +224,14 @@ export default function DriftWall({
       rafRef.current = null;
       lastTsRef.current = null;
     };
-  }, [baseVelocities, columnMeta, pauseOnHover, parallax, reduced, applyPlaneTransform]);
+  }, [
+    baseVelocities,
+    columnMeta,
+    pauseOnHover,
+    parallax,
+    reduced,
+    applyPlaneTransform,
+  ]);
 
   const activate = useCallback((id: string, index: number) => {
     activeIdRef.current = id;
@@ -264,13 +288,31 @@ export default function DriftWall({
         "--dw-edge": `${Math.max(0, (1 - fade) * 100)}%`,
         ...style,
       }) as CSSProperties,
-    [tileWidth, tileHeight, gap, radius, perspective, lift, dim, grayscale, overlayColor, fade, style],
+    [
+      tileWidth,
+      tileHeight,
+      gap,
+      radius,
+      perspective,
+      lift,
+      dim,
+      grayscale,
+      overlayColor,
+      fade,
+      style,
+    ],
   );
 
   const renderTile = (item: DriftWallItem, id: string, colIndex: number) => {
     const inner = (
       <span className="drift-wall__inner">
-        <img src={item.image} alt={item.title ?? ""} loading="lazy" decoding="async" draggable={false} />
+        <img
+          src={item.image}
+          alt={item.title ?? ""}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+        />
         <span className="drift-wall__overlay" aria-hidden="true" />
       </span>
     );
@@ -283,19 +325,36 @@ export default function DriftWall({
     };
     if (item.href) {
       return (
-        <a key={id} href={item.href} target="_blank" rel="noreferrer noopener" {...commonProps}>
+        <a
+          key={id}
+          href={item.href}
+          target="_blank"
+          rel="noreferrer noopener"
+          {...commonProps}
+        >
           {inner}
         </a>
       );
     }
     return (
-      <div key={id} tabIndex={0} role="button" aria-label={item.title ?? "tile"} {...commonProps}>
+      <div
+        key={id}
+        tabIndex={0}
+        role="button"
+        aria-label={item.title ?? "tile"}
+        {...commonProps}
+      >
         {inner}
       </div>
     );
   };
 
-  const rootClass = ["drift-wall", contain ? "drift-wall--contain" : "", reduced ? "drift-wall--reduced" : "", className]
+  const rootClass = [
+    "drift-wall",
+    contain ? "drift-wall--contain" : "",
+    reduced ? "drift-wall--reduced" : "",
+    className,
+  ]
     .filter(Boolean)
     .join(" ");
 
@@ -325,7 +384,9 @@ export default function DriftWall({
                 }}
               >
                 {copies.map((_, copyIndex) =>
-                  col.map((item, itemIndex) => renderTile(item, `${c}-${copyIndex}-${itemIndex}`, c)),
+                  col.map((item, itemIndex) =>
+                    renderTile(item, `${c}-${copyIndex}-${itemIndex}`, c),
+                  ),
                 )}
               </div>
             </div>

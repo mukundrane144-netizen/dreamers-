@@ -155,19 +155,19 @@
   transform: translateY(0);
 }
 
-@media (max-width: 767px) {  
+@media (max-width: 767px) {
   .journey-map__copy {
     top: 4vh;
   }
-  
+
   .journey-map__track {
     width: 2800px;
   }
-  
+
   .journey-station {
     width: 180px;
   }
-  
+
   .journey-station__name {
     font-size: 1.5rem;
   }

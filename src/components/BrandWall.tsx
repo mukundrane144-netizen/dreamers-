@@ -13,7 +13,10 @@ const items = brandLogos.map((logo) => ({
 
 export function BrandWall() {
   return (
-    <section id="brands" className="relative isolate bg-void px-5 py-24 md:px-10">
+    <section
+      id="brands"
+      className="relative isolate bg-void px-5 py-24 md:px-10"
+    >
       <FieldGrain kind="dots" />
       <h2 className="max-w-none font-display text-4xl leading-[1.1] md:leading-[0.94] md:text-7xl animate-color-sweep whitespace-normal md:whitespace-nowrap">
         Brands we've worked with
@@ -22,7 +25,13 @@ export function BrandWall() {
         <div className="brand-wall-grid" aria-label="Client logos">
           {brandLogos.map((logo) => (
             <div key={logo.id} className="brand-wall-grid__tile">
-              <img src={logo.image} alt="" loading="lazy" decoding="async" draggable={false} />
+              <img
+                src={logo.image}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+              />
             </div>
           ))}
         </div>

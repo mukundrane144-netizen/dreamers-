@@ -45,7 +45,8 @@ export function FilmGate() {
   const cards = all
     .filter((item) => item.lane === lane)
     .map((item) => {
-      const thumb = item.poster || (item.youtubeId ? youtubePoster(item.youtubeId) : "");
+      const thumb =
+        item.poster || (item.youtubeId ? youtubePoster(item.youtubeId) : "");
       return {
         id: item.id,
         img: thumb,
@@ -54,8 +55,15 @@ export function FilmGate() {
         content:
           !thumb && item.igCode ? (
             <div className="flex h-full flex-col justify-end bg-gradient-to-b from-void to-gate p-6 text-left">
-              <p className="font-mono text-[10px] tracking-[0.18em] uppercase" style={{ color: '#0D0D11' }}>{item.client}</p>
-              <p className="mt-3 font-display text-2xl leading-tight text-paper">{item.title}</p>
+              <p
+                className="font-mono text-[10px] tracking-[0.18em] uppercase"
+                style={{ color: "#0D0D11" }}
+              >
+                {item.client}
+              </p>
+              <p className="mt-3 font-display text-2xl leading-tight text-paper">
+                {item.title}
+              </p>
               <p className="mt-2 text-xs text-white/50">Instagram reel</p>
             </div>
           ) : undefined,
@@ -70,7 +78,8 @@ export function FilmGate() {
           Reels, shoots, films
         </h2>
         <p className="mt-5 max-w-xl text-sm leading-7 text-white/55">
-          Tap a card to play. Ads, shoots, and long-form films from recent client work.
+          Tap a card to play. Ads, shoots, and long-form films from recent
+          client work.
         </p>
         <div className="mt-8 flex gap-6 text-sm">
           {lanes.map((item) => (
@@ -78,7 +87,10 @@ export function FilmGate() {
               key={item.id}
               type="button"
               className={lane === item.id ? "text-white/45" : "text-white/45"}
-              style={{ color: lane === item.id ? '#0D0D11' : 'rgba(255, 255, 255, 0.45)' }}
+              style={{
+                color:
+                  lane === item.id ? "#0D0D11" : "rgba(255, 255, 255, 0.45)",
+              }}
               onClick={() => setLane(item.id)}
             >
               {item.label}
@@ -94,7 +106,9 @@ export function FilmGate() {
           randomRotation
           sendToBackOnClick={false}
           sensitivity={120}
-          cardDimensions={vertical ? { width: 280, height: 460 } : { width: 420, height: 236 }}
+          cardDimensions={
+            vertical ? { width: 280, height: 460 } : { width: 420, height: 236 }
+          }
           onSelect={(card) => setOpen((card as { reel: Resolved }).reel)}
         />
       </div>
@@ -104,9 +118,16 @@ export function FilmGate() {
   );
 }
 
-function Projection({ reel, onClose }: { reel: Resolved; onClose: () => void }) {
+function Projection({
+  reel,
+  onClose,
+}: {
+  reel: Resolved;
+  onClose: () => void;
+}) {
   const isReel = reel.src.includes("/reel") || reel.lane === "reel";
-  const poster = reel.poster || (reel.youtubeId ? youtubePoster(reel.youtubeId) : "");
+  const poster =
+    reel.poster || (reel.youtubeId ? youtubePoster(reel.youtubeId) : "");
 
   return (
     <div
@@ -139,12 +160,23 @@ function Projection({ reel, onClose }: { reel: Resolved; onClose: () => void }) 
           </div>
         ) : null}
         {reel.kind === "mp4" && reel.src ? (
-          <video className="w-full" muted loop autoPlay playsInline poster={poster}>
+          <video
+            className="w-full"
+            muted
+            loop
+            autoPlay
+            playsInline
+            poster={poster}
+          >
             <source src={reel.src} type="video/mp4" />
           </video>
         ) : null}
         {reel.kind === "instagram" && reel.igCode ? (
-          <iframe title={reel.title} src={instagramEmbed(reel.igCode, isReel)} className="min-h-[560px] w-full" />
+          <iframe
+            title={reel.title}
+            src={instagramEmbed(reel.igCode, isReel)}
+            className="min-h-[560px] w-full"
+          />
         ) : null}
         {!reel.ready ? (
           <img src={poster} alt="" className="w-full object-contain" />

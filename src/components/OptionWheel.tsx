@@ -157,8 +157,12 @@ export default function OptionWheel({
       }
       el.style.transform = `translate(${x.toFixed(2)}px, calc(${y.toFixed(2)}px - 50%)) rotate(${rot.toFixed(3)}deg)`;
       el.style.opacity = String(Math.max(cfg.minOpacity, 1 - dist * cfg.fade));
-      el.style.filter = cfg.blur > 0 ? `blur(${(dist * cfg.blur).toFixed(2)}px)` : "none";
-      el.style.setProperty("--ow-p", Math.max(0, 1 - Math.min(dist, 1)).toFixed(4));
+      el.style.filter =
+        cfg.blur > 0 ? `blur(${(dist * cfg.blur).toFixed(2)}px)` : "none";
+      el.style.setProperty(
+        "--ow-p",
+        Math.max(0, 1 - Math.min(dist, 1)).toFixed(4),
+      );
     }
 
     rafRef.current = settled ? null : requestAnimationFrame(runFrame);
@@ -194,7 +198,11 @@ export default function OptionWheel({
 
   const applyTarget = useCallback(
     (value: number, snap: boolean, silent = false) => {
-      const cfg = cfgRef.current as { count: number; items: string[]; loop: boolean };
+      const cfg = cfgRef.current as {
+        count: number;
+        items: string[];
+        loop: boolean;
+      };
       let v = value;
       if (!cfg.loop) v = Math.min(Math.max(v, 0), Math.max(cfg.count - 1, 0));
       if (snap) v = Math.round(v);
@@ -223,7 +231,10 @@ export default function OptionWheel({
       const step = Math.max(-1, Math.min(1, delta / cfg.rowH));
       applyTarget(targetRef.current + step, false);
       if (wheelTimerRef.current) clearTimeout(wheelTimerRef.current);
-      wheelTimerRef.current = setTimeout(() => applyTarget(targetRef.current, true), 140);
+      wheelTimerRef.current = setTimeout(
+        () => applyTarget(targetRef.current, true),
+        140,
+      );
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => {
@@ -234,7 +245,11 @@ export default function OptionWheel({
 
   const handlePointerDown = useCallback((e: React.PointerEvent) => {
     if (!(cfgRef.current as { draggable: boolean }).draggable) return;
-    dragRef.current = { y: e.clientY, start: targetRef.current, id: e.pointerId };
+    dragRef.current = {
+      y: e.clientY,
+      start: targetRef.current,
+      id: e.pointerId,
+    };
     dragMovedRef.current = false;
     setIsDragging(true);
   }, []);
@@ -249,7 +264,10 @@ export default function OptionWheel({
         rootRef.current?.setPointerCapture(drag.id);
       }
       if (dragMovedRef.current) {
-        applyTarget(drag.start - dy / (cfgRef.current as { rowH: number }).rowH, false);
+        applyTarget(
+          drag.start - dy / (cfgRef.current as { rowH: number }).rowH,
+          false,
+        );
       }
     },
     [applyTarget],
@@ -314,12 +332,14 @@ export default function OptionWheel({
       tabIndex={0}
       aria-label="Navigation"
       className={`option-wheel${side === "right" ? " option-wheel--right" : ""}${isDragging ? " option-wheel--dragging" : ""}${className ? ` ${className}` : ""}`}
-      style={{
-        "--ow-text-color": textColor,
-        "--ow-active-color": activeColor,
-        "--ow-font-size": `${fontSize}rem`,
-        "--ow-inset": `${inset}px`,
-      } as React.CSSProperties}
+      style={
+        {
+          "--ow-text-color": textColor,
+          "--ow-active-color": activeColor,
+          "--ow-font-size": `${fontSize}rem`,
+          "--ow-inset": `${inset}px`,
+        } as React.CSSProperties
+      }
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerEnd}

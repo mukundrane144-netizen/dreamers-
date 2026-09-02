@@ -1,21 +1,26 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 interface ContentLibraryPreloaderProps {
   images: string[];
 }
 
-export function ContentLibraryPreloader({ images }: ContentLibraryPreloaderProps) {
+export function ContentLibraryPreloader({
+  images,
+}: ContentLibraryPreloaderProps) {
   useEffect(() => {
     const imageFiles = images
-      .filter((src) => !src.includes('youtube.com') && !src.includes('instagram.com'))
+      .filter(
+        (src) => !src.includes("youtube.com") && !src.includes("instagram.com"),
+      )
       .slice(0, 12);
 
     Promise.all(
       imageFiles.map((src) => {
-        const isVideo = src.includes('.mp4') || src.includes('.mov') || src.includes('.webm');
-        
+        const isVideo =
+          src.includes(".mp4") || src.includes(".mov") || src.includes(".webm");
+
         if (isVideo) {
           return Promise.resolve();
         }
@@ -26,7 +31,7 @@ export function ContentLibraryPreloader({ images }: ContentLibraryPreloaderProps
           img.onerror = () => resolve();
           img.src = src;
         });
-      })
+      }),
     );
   }, [images]);
 

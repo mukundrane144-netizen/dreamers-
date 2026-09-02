@@ -1,13 +1,15 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
-import { work } from '@/content/work';
+import { useEffect } from "react";
+import { work } from "@/content/work";
 
 export function CaseStudiesPreloader() {
   useEffect(() => {
     const imagesToPreload = work
       .map((item) => item.visuals[0])
-      .filter((img): img is string => img !== undefined && typeof img === 'string');
+      .filter(
+        (img): img is string => img !== undefined && typeof img === "string",
+      );
 
     Promise.all(
       imagesToPreload.map((src) => {
@@ -17,7 +19,7 @@ export function CaseStudiesPreloader() {
           img.onerror = () => resolve();
           img.src = src;
         });
-      })
+      }),
     );
   }, []);
 

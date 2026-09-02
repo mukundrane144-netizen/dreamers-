@@ -35,7 +35,9 @@ export default function AccordionGallery({
   const mediaSizeRef = useRef(320);
   const vertical = orientation === "vertical";
   const count = items.length;
-  const [active, setActive] = useState(Math.min(Math.max(defaultIndex, 0), Math.max(count - 1, 0)));
+  const [active, setActive] = useState(
+    Math.min(Math.max(defaultIndex, 0), Math.max(count - 1, 0)),
+  );
   const prefersReduced =
     typeof window !== "undefined" && window.matchMedia
       ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -59,7 +61,11 @@ export default function AccordionGallery({
         const text = textRefs.current[i];
         const rot = isActive ? 0 : i < active ? tilt : -tilt;
         const rotProp = vertical ? { rotateX: -rot } : { rotateY: rot };
-        tl.to(panel, { flexGrow: isActive ? grow : 1, ...rotProp, duration: dur, ease }, 0);
+        tl.to(
+          panel,
+          { flexGrow: isActive ? grow : 1, ...rotProp, duration: dur, ease },
+          0,
+        );
         if (media) {
           const drift = Math.max(-1.5, Math.min(1.5, active - i));
           const shift = drift * parallax * mediaSize * 0.06;
@@ -81,15 +87,42 @@ export default function AccordionGallery({
         }
         if (showLabels && bar && text) {
           if (isActive) {
-            tl.to([bar, text], { opacity: 1, x: 0, duration: dur, ease, stagger: prefersReduced ? 0 : stagger }, 0);
+            tl.to(
+              [bar, text],
+              {
+                opacity: 1,
+                x: 0,
+                duration: dur,
+                ease,
+                stagger: prefersReduced ? 0 : stagger,
+              },
+              0,
+            );
           } else {
-            tl.to([bar, text], { opacity: 0, x: -14, duration: dur * 0.6, ease }, 0);
+            tl.to(
+              [bar, text],
+              { opacity: 0, x: -14, duration: dur * 0.6, ease },
+              0,
+            );
           }
         }
       });
       tlRef.current = tl;
     },
-    [active, count, expandRatio, duration, ease, vertical, tilt, parallax, grayscale, showLabels, stagger, prefersReduced],
+    [
+      active,
+      count,
+      expandRatio,
+      duration,
+      ease,
+      vertical,
+      tilt,
+      parallax,
+      grayscale,
+      showLabels,
+      stagger,
+      prefersReduced,
+    ],
   );
 
   useEffect(() => {
@@ -99,7 +132,10 @@ export default function AccordionGallery({
       const rect = el.getBoundingClientRect();
       const total = vertical ? rect.height : rect.width;
       const usable = Math.max(total - gap * (count - 1), 120);
-      mediaSizeRef.current = Math.max(140, usable * Math.min(Math.max(expandRatio, 0.2), 0.9) * 1.22);
+      mediaSizeRef.current = Math.max(
+        140,
+        usable * Math.min(Math.max(expandRatio, 0.2), 0.9) * 1.22,
+      );
       el.style.setProperty("--ag-media-size", `${mediaSizeRef.current}px`);
       applyLayout(!firstRunRef.current);
     };
@@ -164,7 +200,11 @@ export default function AccordionGallery({
                   mediaRefs.current[i] = el;
                 }}
               >
-                <img src={item.image} alt={item.alt || item.label || ""} draggable="false" />
+                <img
+                  src={item.image}
+                  alt={item.alt || item.label || ""}
+                  draggable="false"
+                />
               </span>
               <span className="ag-panel__overlay" aria-hidden="true" />
             </span>

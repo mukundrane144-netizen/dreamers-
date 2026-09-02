@@ -55,18 +55,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className="h-full bg-void antialiased">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
       </head>
       <body className="min-h-full bg-void font-sans text-paper">
         <GlobalPreloader />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `console.log("%cMade with love by Parth 💖", "color: #ff3366; font-size: 24px; font-weight: bold; font-family: sans-serif;");`
-          }}
         />
         <SmoothScroll>{children}</SmoothScroll>
       </body>

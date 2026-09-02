@@ -18,15 +18,7 @@ export function TapeAccordion() {
   return (
     <section id="on-tape" className="bg-void px-5 py-20 md:px-10">
       <h2 className="max-w-3xl font-display text-4xl md:text-6xl">
-        {touch ? (
-          <>
-            Ideas in motion
-          </>
-        ) : (
-          <>
-            Ideas in motion
-          </>
-        )}
+        {touch ? <>Ideas in motion</> : <>Ideas in motion</>}
       </h2>
       <div className="mt-12">
         <AccordionGallery

@@ -30,7 +30,11 @@
   transform-origin: left center;
   cursor: pointer;
   will-change: transform, opacity, filter;
-  color: color-mix(in srgb, var(--ow-active-color) calc(var(--ow-p, 0) * 100%), var(--ow-text-color));
+  color: color-mix(
+    in srgb,
+    var(--ow-active-color) calc(var(--ow-p, 0) * 100%),
+    var(--ow-text-color)
+  );
 }
 
 .option-wheel--right .option-wheel__item {

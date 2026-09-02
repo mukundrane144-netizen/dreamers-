@@ -17,14 +17,20 @@ export function Header() {
           {/* Classic Navbar for Desktop */}
           <nav className="hidden md:flex items-center gap-8 text-paper text-sm uppercase tracking-wider">
             {site.nav.map((item) => (
-              <Link key={item.href} href={item.href} className="hover:text-white transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:h-[1px] after:w-0 after:bg-white hover:after:w-full after:transition-all">
+              <Link
+                key={item.href}
+                href={item.href}
+                className="hover:text-white transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:h-[1px] after:w-0 after:bg-white hover:after:w-full after:transition-all"
+              >
                 {item.label}
               </Link>
             ))}
           </nav>
 
           <div className="hidden md:block">
-            <Button href="/contact/" tone="light">Book a call</Button>
+            <Button href="/contact/" tone="light">
+              Book a call
+            </Button>
           </div>
           <button
             type="button"
@@ -36,9 +42,16 @@ export function Header() {
           </button>
         </div>
         {open ? (
-          <nav className="flex flex-col gap-4 bg-void px-5 pb-6 text-paper md:hidden" aria-label="Primary">
+          <nav
+            className="flex flex-col gap-4 bg-void px-5 pb-6 text-paper md:hidden"
+            aria-label="Primary"
+          >
             {site.nav.map((item) => (
-              <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+              >
                 {item.label}
               </Link>
             ))}

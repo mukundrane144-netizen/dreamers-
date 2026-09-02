@@ -60,15 +60,15 @@ function VideoSlide({ src, isActive }: { src: string; isActive: boolean }) {
   }, [isActive]);
 
   return (
-      <video
-        ref={videoRef}
-        src={src}
-        className="h-full w-full select-none object-cover pointer-events-none"
-        loop
-        muted
-        playsInline
-        preload="none"
-      />
+    <video
+      ref={videoRef}
+      src={src}
+      className="h-full w-full select-none object-cover pointer-events-none"
+      loop
+      muted
+      playsInline
+      preload="none"
+    />
   );
 }
 
@@ -140,7 +140,7 @@ export function CoverflowCarousel({
       const transformValue =
         `translateX(calc(-50% + ${offset * pitch}px)) ` +
         `translateZ(${-depth * width * ramp}px) rotateY(${-tilt}deg)`;
-      
+
       if (card.style.transform !== transformValue) {
         card.style.transform = transformValue;
       }
@@ -329,14 +329,15 @@ export function CoverflowCarousel({
                   "absolute left-1/2 top-0 aspect-square overflow-hidden rounded-2xl bg-muted",
                   cardClassName,
                 )}
-                style={{ 
+                style={{
                   width: "var(--cf-card)",
-                  willChange: 'transform, opacity',
-                  contain: 'layout style paint',
-                  boxShadow: '0 10px 40px rgba(0,0,0,0.3)'
+                  willChange: "transform, opacity",
+                  contain: "layout style paint",
+                  boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
                 }}
               >
-                {slide.src.includes("youtube.com") || slide.src.includes("instagram.com") ? (
+                {slide.src.includes("youtube.com") ||
+                slide.src.includes("instagram.com") ? (
                   Math.abs(index - selected) <= 1 ? (
                     <iframe
                       src={slide.src}
@@ -347,7 +348,7 @@ export function CoverflowCarousel({
                     ></iframe>
                   ) : (
                     <div className="h-full w-full bg-muted flex items-center justify-center text-muted-foreground">
-                      {slide.title || 'Loading...'}
+                      {slide.title || "Loading..."}
                     </div>
                   )
                 ) : slide.src.match(/\.(mp4|mov|webm)$/i) ? (
@@ -361,7 +362,13 @@ export function CoverflowCarousel({
                     draggable={false}
                     className="object-cover select-none pointer-events-none"
                     priority={index === 0}
-                    loading={index === 0 ? undefined : (Math.abs(index - selected) <= 2 ? 'eager' : 'lazy')}
+                    loading={
+                      index === 0
+                        ? undefined
+                        : Math.abs(index - selected) <= 2
+                          ? "eager"
+                          : "lazy"
+                    }
                   />
                 )}
               </div>
@@ -400,9 +407,7 @@ export function CoverflowCarousel({
             {active.title}
           </p>
           {active.subtitle && (
-            <p className="mt-1 text-[13px] text-white/70">
-              {active.subtitle}
-            </p>
+            <p className="mt-1 text-[13px] text-white/70">{active.subtitle}</p>
           )}
           {active.meta && active.meta.length > 0 && (
             <dl className="mt-6 w-full max-w-[230px] text-[12px]">
@@ -416,7 +421,9 @@ export function CoverflowCarousel({
           )}
           {active.href && (
             <div className="mt-6">
-              <Button href={active.href}>{active.linkLabel || "View Project"}</Button>
+              <Button href={active.href}>
+                {active.linkLabel || "View Project"}
+              </Button>
             </div>
           )}
         </div>

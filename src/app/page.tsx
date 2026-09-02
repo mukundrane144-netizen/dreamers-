@@ -23,22 +23,20 @@ export default function Home() {
     "/landing/222.PNG",
   ];
 
-  const brandLogos = Array.from({ length: 23 }, (_, index) => 
-    `/logos/${String(index + 1).padStart(2, "0")}.jpeg`
+  const brandLogos = Array.from(
+    { length: 23 },
+    (_, index) => `/logos/${String(index + 1).padStart(2, "0")}.jpeg`,
   );
 
   const commonImages = [
-    '/brand/bg1.png',
-    '/brand/logo.svg',
-    '/brand/logo-solid.png',
+    "/brand/bg1.png",
+    "/brand/logo.svg",
+    "/brand/logo-solid.png",
   ];
 
-  const allImages = [...new Set([
-    ...heroImages,
-    ...brandLogos,
-    ...commonImages,
-    ...brandShots
-  ])];
+  const allImages = [
+    ...new Set([...heroImages, ...brandLogos, ...commonImages, ...brandShots]),
+  ];
 
   return (
     <HomePagePreloader images={allImages}>

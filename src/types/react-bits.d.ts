@@ -28,7 +28,9 @@ declare module "@/components/AccordionGallery" {
     className?: string;
   };
 
-  export default function AccordionGallery(props: AccordionGalleryProps): JSX.Element;
+  export default function AccordionGallery(
+    props: AccordionGalleryProps,
+  ): JSX.Element;
 }
 
 declare module "@/components/CircularGallery" {
@@ -46,7 +48,9 @@ declare module "@/components/CircularGallery" {
     scrollEase?: number;
   };
 
-  export default function CircularGallery(props: CircularGalleryProps): JSX.Element;
+  export default function CircularGallery(
+    props: CircularGalleryProps,
+  ): JSX.Element;
 }
 
 declare module "@/components/FlyingPosters" {
@@ -116,5 +120,7 @@ declare module "@/components/RippleDistortion" {
     className?: string;
   };
 
-  export default function RippleDistortion(props: RippleDistortionProps): JSX.Element;
+  export default function RippleDistortion(
+    props: RippleDistortionProps,
+  ): JSX.Element;
 }

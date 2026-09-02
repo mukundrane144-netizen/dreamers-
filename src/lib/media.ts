@@ -47,7 +47,11 @@ export function instagramShortcode(input: string): string | null {
 export function detectKind(src: string): MediaKind | null {
   const value = src.trim().toLowerCase();
   if (!value) return null;
-  if (value.endsWith(".mp4") || value.endsWith(".webm") || value.startsWith("/reels/")) {
+  if (
+    value.endsWith(".mp4") ||
+    value.endsWith(".webm") ||
+    value.startsWith("/reels/")
+  ) {
     return "mp4";
   }
   if (value.includes("youtu")) return "youtube";

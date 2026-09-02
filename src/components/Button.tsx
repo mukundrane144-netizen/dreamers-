@@ -7,15 +7,25 @@ type Props = {
   className?: string;
 };
 
-export function Button({ href, children, tone = "primary", className = "" }: Props) {
+export function Button({
+  href,
+  children,
+  tone = "primary",
+  className = "",
+}: Props) {
   const look =
     tone === "primary"
       ? "hover:opacity-90 shadow-lg text-white"
       : tone === "light"
-      ? "hover:opacity-90 shadow-lg text-void"
-      : "border border-white/20 bg-white/5 text-paper hover:bg-white/10 backdrop-blur-md shadow-lg";
-  
-  const primaryBg = tone === "primary" ? { backgroundColor: '#0D0D11' } : tone === "light" ? { backgroundColor: '#F7F2E6' } : {};
+        ? "hover:opacity-90 shadow-lg text-void"
+        : "border border-white/20 bg-white/5 text-paper hover:bg-white/10 backdrop-blur-md shadow-lg";
+
+  const primaryBg =
+    tone === "primary"
+      ? { backgroundColor: "#0D0D11" }
+      : tone === "light"
+        ? { backgroundColor: "#F7F2E6" }
+        : {};
 
   return (
     <Link

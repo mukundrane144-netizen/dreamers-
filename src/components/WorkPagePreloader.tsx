@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 interface WorkPagePreloaderProps {
   images: string[];
@@ -8,9 +8,11 @@ interface WorkPagePreloaderProps {
 
 export function WorkPagePreloader({ images }: WorkPagePreloaderProps) {
   useEffect(() => {
-    const firstTwo = images.slice(0, 2).filter((img): img is string => 
-      img !== undefined && typeof img === 'string'
-    );
+    const firstTwo = images
+      .slice(0, 2)
+      .filter(
+        (img): img is string => img !== undefined && typeof img === "string",
+      );
 
     Promise.all(
       firstTwo.map((src) => {
@@ -20,7 +22,7 @@ export function WorkPagePreloader({ images }: WorkPagePreloaderProps) {
           img.onerror = () => resolve();
           img.src = src;
         });
-      })
+      }),
     );
   }, [images]);
 

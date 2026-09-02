@@ -15,11 +15,15 @@
 .ripple-distortion.is-blurred canvas {
   filter: blur(18px) saturate(0.7);
   transform: scale(1.06);
-  transition: filter 2s ease, transform 2s ease;
+  transition:
+    filter 2s ease,
+    transform 2s ease;
 }
 
 .ripple-distortion.is-clear canvas {
   filter: blur(0);
   transform: scale(1);
-  transition: filter 2s ease, transform 2s ease;
+  transition:
+    filter 2s ease,
+    transform 2s ease;
 }

@@ -7,7 +7,11 @@ type Props = {
   href?: string | null;
 };
 
-export function Logo({ variant = "outline", className = "", href = "/" }: Props) {
+export function Logo({
+  variant = "outline",
+  className = "",
+  href = "/",
+}: Props) {
   const src = variant === "outline" ? site.logoOutline : site.logoSolid;
   const imgLogo = (
     <img
@@ -19,7 +23,10 @@ export function Logo({ variant = "outline", className = "", href = "/" }: Props)
 
   if (href === null) return imgLogo;
   return (
-    <Link href={href} className="inline-flex shrink-0 items-center text-paper hover:text-white transition-colors">
+    <Link
+      href={href}
+      className="inline-flex shrink-0 items-center text-paper hover:text-white transition-colors"
+    >
       {imgLogo}
     </Link>
   );

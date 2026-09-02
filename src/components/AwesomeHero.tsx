@@ -16,14 +16,70 @@ const brandImages = [
 ];
 
 const positions = [
-  { top: '0vh', left: '5vw', width: 'clamp(150px, 18vw, 240px)', depth: 2, rotate: 0, scrollSpeed: 150 },
-  { top: '-5vh', left: '30vw', width: 'clamp(180px, 21vw, 270px)', depth: -3, rotate: 0, scrollSpeed: 250 },
-  { top: '8vh', right: '35vw', width: 'clamp(165px, 19vw, 255px)', depth: 1.5, rotate: 0, scrollSpeed: 100 },
-  { top: '2vh', right: '5vw', width: 'clamp(195px, 23vw, 285px)', depth: -2, rotate: 0, scrollSpeed: 200 },
-  { top: '75vh', left: '8vw', width: 'clamp(165px, 19vw, 255px)', depth: 4, rotate: 0, scrollSpeed: 300 },
-  { top: '85vh', left: '35vw', width: 'clamp(150px, 18vw, 240px)', depth: -1.5, rotate: 0, scrollSpeed: 150 },
-  { top: '78vh', right: '28vw', width: 'clamp(210px, 24vw, 300px)', depth: 3, rotate: 0, scrollSpeed: 350 },
-  { top: '82vh', right: '8vw', width: 'clamp(180px, 21vw, 270px)', depth: -2.5, rotate: 0, scrollSpeed: 200 },
+  {
+    top: "0vh",
+    left: "5vw",
+    width: "clamp(150px, 18vw, 240px)",
+    depth: 2,
+    rotate: 0,
+    scrollSpeed: 150,
+  },
+  {
+    top: "-5vh",
+    left: "30vw",
+    width: "clamp(180px, 21vw, 270px)",
+    depth: -3,
+    rotate: 0,
+    scrollSpeed: 250,
+  },
+  {
+    top: "8vh",
+    right: "35vw",
+    width: "clamp(165px, 19vw, 255px)",
+    depth: 1.5,
+    rotate: 0,
+    scrollSpeed: 100,
+  },
+  {
+    top: "2vh",
+    right: "5vw",
+    width: "clamp(195px, 23vw, 285px)",
+    depth: -2,
+    rotate: 0,
+    scrollSpeed: 200,
+  },
+  {
+    top: "75vh",
+    left: "8vw",
+    width: "clamp(165px, 19vw, 255px)",
+    depth: 4,
+    rotate: 0,
+    scrollSpeed: 300,
+  },
+  {
+    top: "85vh",
+    left: "35vw",
+    width: "clamp(150px, 18vw, 240px)",
+    depth: -1.5,
+    rotate: 0,
+    scrollSpeed: 150,
+  },
+  {
+    top: "78vh",
+    right: "28vw",
+    width: "clamp(210px, 24vw, 300px)",
+    depth: 3,
+    rotate: 0,
+    scrollSpeed: 350,
+  },
+  {
+    top: "82vh",
+    right: "8vw",
+    width: "clamp(180px, 21vw, 270px)",
+    depth: -2.5,
+    rotate: 0,
+    scrollSpeed: 200,
+  },
 ];
 
 function easeInOutCubic(t: number) {
@@ -97,7 +153,11 @@ export function AwesomeHero() {
   }, []);
 
   return (
-    <div ref={containerRef} className="relative w-full h-[300vh]" style={{ backgroundColor: '#F7F2E6' }}>
+    <div
+      ref={containerRef}
+      className="relative w-full h-[300vh]"
+      style={{ backgroundColor: "#F7F2E6" }}
+    >
       {/* Hidden SVG defs — provides the actual clipPath geometry via
           objectBoundingBox units (0-1 fractions), which is what lets the
           curve scale correctly instead of being interpreted as raw px. */}
@@ -112,14 +172,18 @@ export function AwesomeHero() {
       <section
         className="sticky top-0 z-20 h-screen min-h-[600px] w-full overflow-hidden"
         style={{
-          backgroundColor: '#0D0D11',
+          backgroundColor: "#0D0D11",
           clipPath: `url(#${clipId})`,
         }}
       >
         {/* Scattered Parallax Collage */}
         {brandImages.map((src, i) => {
           const pos = positions[i % positions.length];
-          const yScroll = useTransform(smoothProgress, [0, 1], [0, -pos.scrollSpeed]);
+          const yScroll = useTransform(
+            smoothProgress,
+            [0, 1],
+            [0, -pos.scrollSpeed],
+          );
           const zIndex = [1, 3, 5, 7].includes(i) ? 120 + i : 10 + i;
 
           return (
@@ -136,9 +200,7 @@ export function AwesomeHero() {
                 zIndex: zIndex,
               }}
             >
-              <div
-                className="relative w-full h-full overflow-hidden"
-              >
+              <div className="relative w-full h-full overflow-hidden">
                 <Image
                   src={src}
                   alt="Brand image"
@@ -161,9 +223,11 @@ export function AwesomeHero() {
           >
             <h1
               className="text-[24vw] md:text-[24vw] lg:text-[19.5vw] leading-[0.95] tracking-tighter drop-shadow-2xl whitespace-nowrap"
-              style={{ color: '#F7F2E6' }}
+              style={{ color: "#F7F2E6" }}
             >
-              <span ref={studiosRef} className="inline-block">Dreamers</span>
+              <span ref={studiosRef} className="inline-block">
+                Dreamers
+              </span>
             </h1>
           </motion.div>
         </div>

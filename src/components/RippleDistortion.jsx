@@ -1,7 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Geometry, Mesh, Program, Renderer, RenderTarget, Texture, Triangle } from "ogl";
+import {
+  Geometry,
+  Mesh,
+  Program,
+  Renderer,
+  RenderTarget,
+  Texture,
+  Triangle,
+} from "ogl";
 import "./RippleDistortion.css";
 
 const MAX_WAVES = 100;
@@ -113,7 +121,13 @@ void main() {
 
 const hexToRGB = (hex) => {
   const clean = hex.replace("#", "");
-  const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean;
+  const full =
+    clean.length === 3
+      ? clean
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : clean;
   const n = parseInt(full, 16);
   if (Number.isNaN(n)) return [1, 1, 1];
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
@@ -145,12 +159,22 @@ export default function RippleDistortion({
   const mountRef = useRef(null);
   const configRef = useRef({});
   const uniformsRef = useRef(null);
-  configRef.current = { brushSize, spread, fade, spacing, clickStrength, trigger, enabled };
+  configRef.current = {
+    brushSize,
+    spread,
+    fade,
+    spacing,
+    clickStrength,
+    trigger,
+    enabled,
+  };
 
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     const renderer = new Renderer({
       alpha: false,
       antialias: false,
@@ -181,13 +205,24 @@ export default function RippleDistortion({
     const scales = new Float32Array(MAX_WAVES * 2);
     const opacities = new Float32Array(MAX_WAVES);
     const waves = Array.from({ length: MAX_WAVES }, () => ({
-      x: 0, y: 0, scale: START_SCALE, target: START_SCALE, size: 1, opacity: 0,
+      x: 0,
+      y: 0,
+      scale: START_SCALE,
+      target: START_SCALE,
+      size: 1,
+      opacity: 0,
     }));
     let current = 0;
 
     const geometry = new Geometry(gl, {
-      position: { size: 2, data: new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]) },
-      uv: { size: 2, data: new Float32Array([0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1]) },
+      position: {
+        size: 2,
+        data: new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+      },
+      uv: {
+        size: 2,
+        data: new Float32Array([0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1]),
+      },
       iOffset: { instanced: 1, size: 2, data: offsets },
       iScale: { instanced: 1, size: 2, data: scales },
       iOpacity: { instanced: 1, size: 1, data: opacities },
@@ -204,11 +239,20 @@ export default function RippleDistortion({
       cullFace: false,
     });
     waveProgram.setBlendFunc(gl.ONE, gl.ONE);
-    const waveMesh = new Mesh(gl, { geometry, program: waveProgram, frustumCulled: false });
+    const waveMesh = new Mesh(gl, {
+      geometry,
+      program: waveProgram,
+      frustumCulled: false,
+    });
 
     const displacementTarget = new RenderTarget(gl, {
-      width: 2, height: 2, depth: false, minFilter: gl.LINEAR, magFilter: gl.LINEAR,
-      wrapS: gl.CLAMP_TO_EDGE, wrapT: gl.CLAMP_TO_EDGE,
+      width: 2,
+      height: 2,
+      depth: false,
+      minFilter: gl.LINEAR,
+      magFilter: gl.LINEAR,
+      wrapS: gl.CLAMP_TO_EDGE,
+      wrapT: gl.CLAMP_TO_EDGE,
     });
 
     const compositeUniforms = {
@@ -230,7 +274,10 @@ export default function RippleDistortion({
     image.onload = () => {
       if (disposed) return;
       imageTexture.image = image;
-      compositeUniforms.uTextureSize.value = [image.naturalWidth || 1, image.naturalHeight || 1];
+      compositeUniforms.uTextureSize.value = [
+        image.naturalWidth || 1,
+        image.naturalHeight || 1,
+      ];
     };
     image.src = src;
 
@@ -280,7 +327,12 @@ export default function RippleDistortion({
     const localPoint = (clientX, clientY) => {
       const rect = mount.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return null;
-      if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) {
+      if (
+        clientX < rect.left ||
+        clientX > rect.right ||
+        clientY < rect.top ||
+        clientY > rect.bottom
+      ) {
         return null;
       }
       return [clientX - rect.left, rect.height - (clientY - rect.top)];
@@ -294,7 +346,10 @@ export default function RippleDistortion({
       const point = localPoint(event.clientX, event.clientY);
       if (!point) return;
       const step = Math.max(1, cfg.spacing);
-      if (Math.abs(point[0] - previousX) > step || Math.abs(point[1] - previousY) > step) {
+      if (
+        Math.abs(point[0] - previousX) > step ||
+        Math.abs(point[1] - previousY) > step
+      ) {
         setNewWave(point[0], point[1], 1);
         previousX = point[0];
         previousY = point[1];
@@ -315,11 +370,15 @@ export default function RippleDistortion({
     let previousTime = 0;
     const loop = (now) => {
       raf = requestAnimationFrame(loop);
-      const delta = previousTime ? Math.min(0.05, (now - previousTime) / 1000) : 0;
+      const delta = previousTime
+        ? Math.min(0.05, (now - previousTime) / 1000)
+        : 0;
       previousTime = now;
       const cfg = configRef.current;
       const growth = reduceMotion ? 0 : 1 - Math.exp(-delta * 1.09);
-      const decay = reduceMotion ? 1 : Math.exp((-delta * LIFE_CONSTANT) / Math.max(0.15, cfg.fade));
+      const decay = reduceMotion
+        ? 1
+        : Math.exp((-delta * LIFE_CONSTANT) / Math.max(0.15, cfg.fade));
       for (let i = 0; i < MAX_WAVES; i += 1) {
         const wave = waves[i];
         if (wave.opacity <= 0) {
@@ -343,7 +402,11 @@ export default function RippleDistortion({
       geometry.attributes.iOffset.needsUpdate = true;
       geometry.attributes.iScale.needsUpdate = true;
       geometry.attributes.iOpacity.needsUpdate = true;
-      renderer.render({ scene: waveMesh, target: displacementTarget, clear: true });
+      renderer.render({
+        scene: waveMesh,
+        target: displacementTarget,
+        clear: true,
+      });
       renderer.render({ scene: compositeMesh });
     };
     raf = requestAnimationFrame(loop);
@@ -373,7 +436,17 @@ export default function RippleDistortion({
     u.composite.uGrayscale.value = grayscale ? 1 : 0;
     u.composite.uHighlight.value = hexToRGB(highlightColor);
     u.composite.uTint.value = hexToRGB(tint);
-  }, [rings, strength, swirl, dispersion, glint, tintAmount, grayscale, highlightColor, tint]);
+  }, [
+    rings,
+    strength,
+    swirl,
+    dispersion,
+    glint,
+    tintAmount,
+    grayscale,
+    highlightColor,
+    tint,
+  ]);
 
   return (
     <div

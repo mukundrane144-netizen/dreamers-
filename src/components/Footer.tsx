@@ -4,24 +4,35 @@ import { Logo } from "@/components/Logo";
 import { site } from "@/content/site";
 import Link from "next/link";
 import { useState } from "react";
+import { FaInstagram, FaLinkedin } from "react-icons/fa";
 
 export function Footer() {
   const [hoveredLink, setHoveredLink] = useState<string | null>(null);
 
   const socialLinks = [
-    { name: "LinkedIn", href: "https://www.linkedin.com/company/dreamers-creative-studios/" },
-    { name: "Instagram", href: "https://www.instagram.com/dreamerscreativestudios/" },
+    {
+      name: "LinkedIn",
+      href: "https://www.linkedin.com/company/dreamers-creative-studios/",
+    },
+    {
+      name: "Instagram",
+      href: "https://www.instagram.com/dreamerscreativestudios/",
+    },
   ];
 
   return (
     <footer className="site-footer site-rail-offset relative overflow-hidden bg-void text-paper">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-paper/[0.02] to-transparent" />
-      
+
       <div className="relative border-t border-paper/10 px-5 py-16 md:px-10 md:py-20">
         <div className="mx-auto max-w-[1600px]">
           <div className="flex flex-col gap-16 lg:flex-row lg:items-start lg:justify-between lg:gap-24">
             <div className="lg:max-w-md">
-              <Logo href="/" variant="outline" className="h-12 transition-opacity hover:opacity-80 md:h-14" />
+              <Logo
+                href="/"
+                variant="outline"
+                className="h-12 transition-opacity hover:opacity-80 md:h-14"
+              />
               <p className="mt-5 text-base leading-relaxed text-paper/80 md:text-lg">
                 Have a dream, let's build it.
               </p>
@@ -84,22 +95,24 @@ export function Footer() {
                     {site.email}
                   </a>
                   <p className="text-sm text-muted">{site.locationLabel}</p>
-                  
+
                   <div className="flex gap-3 pt-3">
-                    {socialLinks.map((social) => (
-                      <a
-                        key={social.name}
-                        href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex h-9 w-9 items-center justify-center rounded-full border border-paper/20 text-paper/70 transition-all hover:border-paper/40 hover:bg-paper/5 hover:text-paper hover:scale-110"
-                        aria-label={social.name}
-                      >
-                        <span className="text-[10px] font-semibold uppercase tracking-wide">
-                          {social.name.slice(0, 2)}
-                        </span>
-                      </a>
-                    ))}
+                    {socialLinks.map((social) => {
+                      const Icon =
+                        social.name === "LinkedIn" ? FaLinkedin : FaInstagram;
+                      return (
+                        <a
+                          key={social.name}
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex h-9 w-9 items-center justify-center rounded-full border border-paper/20 text-paper/70 transition-all hover:border-paper/40 hover:bg-paper/5 hover:text-paper hover:scale-110"
+                          aria-label={social.name}
+                        >
+                          <Icon size={16} />
+                        </a>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
@@ -108,7 +121,8 @@ export function Footer() {
 
           <div className="mt-16 border-t border-paper/10 pt-8">
             <p className="text-center text-xs text-muted sm:text-left">
-              © {new Date().getFullYear()} {site.legalName}. All rights reserved.
+              © {new Date().getFullYear()} {site.legalName}. All rights
+              reserved.
             </p>
           </div>
         </div>
