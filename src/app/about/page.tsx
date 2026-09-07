@@ -8,6 +8,21 @@ export default function AboutPage() {
 
       <main className="flex-1 flex flex-col items-center justify-center px-5 py-32 md:px-10 lg:px-20">
         <div className="max-w-4xl w-full mx-auto space-y-12">
+          <div className="space-y-4 mb-12">
+            <p
+              className="text-lg md:text-xl leading-relaxed italic"
+              style={{ color: "#F7F2E6" }}
+            >
+              Dreaming out of Mumbai, India
+            </p>
+            <p
+              className="text-base md:text-lg leading-relaxed"
+              style={{ color: "rgba(247, 242, 230, 0.7)" }}
+            >
+              The city of dreams. Seems like the right place to build them.
+            </p>
+          </div>
+
           <h1
             className="font-display text-5xl md:text-7xl lg:text-8xl mb-16"
             style={{ color: "#F7F2E6" }}
@@ -20,7 +35,7 @@ export default function AboutPage() {
             style={{ color: "rgba(247, 242, 230, 0.8)" }}
           >
             <p>
-              built for brands that want to do more than simply exist in their
+              Built for brands that want to do more than simply exist in their
               category. We work with ambitious businesses to find what makes
               them interesting, what makes them different, and where there is an
               opportunity to take them further.

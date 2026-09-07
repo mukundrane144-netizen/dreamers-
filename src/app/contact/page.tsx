@@ -10,56 +10,25 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const action = site.formspreeId
-    ? `https://formspree.io/f/${site.formspreeId}`
-    : `mailto:${site.email}`;
-
   return (
     <>
       <Header />
       <main className="site-rail-offset mx-auto max-w-3xl bg-void px-5 pt-24 pb-24 md:px-10">
-        <h1 className="font-display text-5xl italic md:text-7xl">
-          We’re always up for a good coffee chat
+        <h1 className="font-display text-5xl italic md:text-7xl mb-8">
+          We're always up for a good coffee chat
         </h1>
-        <form
-          action={action}
-          method={site.formspreeId ? "POST" : "GET"}
-          className="mt-14 grid gap-6"
+        <p className="text-paper/80 text-lg mb-8">
+          Have a dream? Let's bring it to life!
+        </p>
+        <a
+          href="https://docs.google.com/forms/d/e/1FAIpQLSew0HMH_pkqLl3QEQ_yO2RFp9xsjyyZWfvMEd0dYwpShS5v6g/viewform"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-12 min-w-[9.5rem] items-center justify-center rounded-[var(--radius-btn)] px-7 text-[13px] font-medium tracking-[0.04em] text-void hover:opacity-90 shadow-lg"
+          style={{ backgroundColor: "#F7F2E6" }}
         >
-          <label className="grid gap-2 text-sm text-muted">
-            Name
-            <input
-              required
-              name="name"
-              className="rounded-[var(--radius-sm)] border border-paper/20 bg-void px-4 py-3 text-paper outline-none"
-            />
-          </label>
-          <label className="grid gap-2 text-sm text-muted">
-            Email
-            <input
-              required
-              type="email"
-              name="email"
-              className="rounded-[var(--radius-sm)] border border-paper/20 bg-void px-4 py-3 text-paper outline-none"
-            />
-          </label>
-          <label className="grid gap-2 text-sm text-muted">
-            Tell me a little about what you're looking for...
-            <textarea
-              required
-              name="message"
-              rows={5}
-              className="rounded-[var(--radius-sm)] border border-paper/20 bg-void px-4 py-3 text-paper outline-none"
-            />
-          </label>
-          <button
-            type="submit"
-            className="mt-4 inline-flex h-12 min-w-[9.5rem] items-center justify-center rounded-[var(--radius-btn)] px-7 text-[13px] font-medium tracking-[0.04em] text-white hover:opacity-90"
-            style={{ backgroundColor: "#0D0D11" }}
-          >
-            Send
-          </button>
-        </form>
+          Let's Get Started
+        </a>
       </main>
       <Footer />
     </>

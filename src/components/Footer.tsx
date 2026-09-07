@@ -34,10 +34,14 @@ export function Footer() {
                 className="h-12 transition-opacity hover:opacity-80 md:h-14"
               />
               <p className="mt-4 text-base leading-relaxed text-paper/80 md:text-lg">
-                Have a dream, let's build it.
+                Have a dream? Let's bring it to life!
               </p>
               <p className="mt-1 text-sm leading-7 text-muted">
                 {site.tagline}
+              </p>
+              <p className="mt-4 text-xs leading-6 text-paper/70">
+                1609, Lotus Link Square, Near D. N. Nagar metro station, D. N. Nagar, Andheri west<br />
+                Mumbai - 400058
               </p>
             </div>
 
