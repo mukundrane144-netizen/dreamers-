@@ -1,10 +1,7 @@
 "use client";
 import { useRef, useEffect, useState, useLayoutEffect, useId } from "react";
-import Image from "next/image";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { Logo } from "./Logo";
-
-const brandImages = [
   "/landing/DSC07028 2.jpg.jpeg",
   "/landing/IMG_9389.jpg.jpeg",
   "/landing/bouche 2 .jpg.jpeg",
@@ -13,10 +10,7 @@ const brandImages = [
   "/landing/shvetah 1 .jpg.jpeg",
   "/landing/1111.PNG",
   "/landing/222.PNG",
-];
 
-const positions = [
-  {
     top: "0vh",
     left: "5vw",
     width: "clamp(150px, 18vw, 240px)",
@@ -176,7 +170,7 @@ export function AwesomeHero() {
           clipPath: `url(#${clipId})`,
         }}
       >
-        {/* Scattered Parallax Collage */}
+      
         {brandImages.map((src, i) => {
           const pos = positions[i % positions.length];
           const yScroll = useTransform(
